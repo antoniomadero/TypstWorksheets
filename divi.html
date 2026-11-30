@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dividendový Dashboard</title>
+    <!-- Tailwind CSS pro moderní a rychlý design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PapaParse pro snadné čtení CSV dat -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- Font Awesome pro ikonky -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- Hlavička -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">Dividendový Cíl</h1>
+            <p class="text-slate-500 mt-2">Sledování progresu a predikce pro rok 2026</p>
+        </header>
+
+        <!-- Karta s progresem pro 2026 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Progres 2026</h2>
+                    <p class="text-sm text-slate-500" id="datum-aktualizace">Načítám data...</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-3xl font-black text-blue-600" id="aktualni-stav">0 $</span>
+                    <span class="text-slate-400 font-medium"> / 1 200 $</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 rounded-full h-8 mb-4 relative overflow-hidden shadow-inner">
+                <div id="progress-bar"
+                    class="bg-gradient-to-r from-blue-500 to-indigo-600 h-8 rounded-full transition-all duration-1000 ease-out flex items-center justify-end px-3"
+                    style="width: 0%;">
+                    <span id="progress-text" class="text-white font-bold text-sm shadow-sm">0%</span>
+                </div>
+            </div>
+
+            <p id="zbyva-text" class="text-center text-sm font-medium text-slate-500">
+                Do splnění cíle zbývá <span class="text-slate-800">... $</span>
+            </p>
+        </div>
+
+        <!-- Karty s predikcí a metrikami -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Predikce -->
+            <div class="bg-gradient-to-br from-indigo-900 to-slate-800 rounded-2xl shadow-sm p-6 text-white">
+                <div class="flex items-center space-x-3 mb-2">
+                    <i class="fa-solid fa-chart-line text-indigo-400"></i>
+                    <h3 class="font-semibold text-indigo-100">Odhad na konci roku</h3>
+                </div>
+                <div class="mt-4">
+                    <span id="predikce-castka" class="text-4xl font-black text-white">--- $</span>
+                </div>
+                <p id="predikce-popis" class="mt-2 text-sm text-indigo-200 opacity-80">
+                    Kalkulováno na základě uplynulých dní v roce.
+                </p>
+            </div>
+
+            <!-- Rychlé info -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center space-x-3 mb-2">
+                    <i class="fa-solid fa-calendar-day text-blue-500"></i>
+                    <h3 class="font-semibold text-slate-700">Čas v roce</h3>
+                </div>
+                <div class="mt-4 flex items-baseline space-x-2">
+                    <span id="dny-procenta" class="text-4xl font-black text-slate-800">--%</span>
+                    <span class="text-slate-500">roku je za námi</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2 mt-4">
+                    <div id="cas-bar" class="bg-blue-400 h-2 rounded-full" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // NASTAVENÍ APLIKACE (Zde můžeš upravovat)
+        // ==========================================
+        const URL_DAT = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRpu8zvpYF7bbluMn_F8mV-m0TxEIzj52mO4ft3CH8kDCNLqdrbY52FOEer96qYvvj2yMthWFO6UFYT/pub?gid=0&single=true&output=csv';
+        const CIL_2026 = 1200;
+
+        // ==========================================
+        // LOGIKA APLIKACE
+        // ==========================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            nactiData();
+            spocitejCas();
+        });
+
+        function nactiData() {
+                Papa.parse(URL_DAT, {
+                    download: true,
+                    header: false,
+                    skipEmptyLines: true,
+                    complete: function (results) {
+                        console.log("Stažená data:", results.data); // Tady už to zafunguje!
+                        zpracujData(results.data);
+                    },
+                    error: function (err) {
+                        console.error("Chyba při stahování CSV:", err);
+                        document.getElementById('datum-aktualizace').innerText = "Chyba při načítání dat.";
+                    }
+                });
+            }
+
+        function parsujCastku(value) {
+                if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+
+                const text = String(value ?? '')
+                    .replace(/\u00a0/g, ' ')
+                    .replace(/\s/g, '')
+                    .replace(/[^0-9,.-]/g, '');
+                if (!text) return 0;
+
+                const posledniCarka = text.lastIndexOf(',');
+                const posledniTecka = text.lastIndexOf('.');
+                let cislo = text;
+
+                if (posledniCarka >= 0 && posledniTecka >= 0) {
+                    cislo = posledniCarka > posledniTecka
+                        ? text.replace(/\./g, '').replace(',', '.')
+                        : text.replace(/,/g, '');
+                } else if (posledniCarka >= 0) {
+                    cislo = text.replace(',', '.');
+                }
+
+                const vysledek = Number.parseFloat(cislo);
+                return Number.isFinite(vysledek) ? vysledek : 0;
+            }
+
+        function zpracujData(rows) {
+                // 1. Získání dat pro rok 2026 z tabulky plánů (řádky 5-8)
+                let cil2026 = CIL_2026;
+                let zisk2026 = 0;
+
+                try {
+                    if (rows.length >= 8 && rows[6] && rows[7]) {
+                        // Rok 2026 je na pozici [1] v řádcích cílů a zisků
+                        const nactenyCil = parsujCastku(rows[6][1]);
+                        const nactenyZisk = parsujCastku(rows[7][1]);
+                        if (nactenyCil > 0) cil2026 = nactenyCil;
+                        if (nactenyZisk >= 0) zisk2026 = nactenyZisk;
+                    }
+                } catch (e) {
+                    console.warn("Chyba při parsování hodnot, používám záložní.", e);
+                }
+
+                // Všechny části dashboardu používají stejnou, ověřenou hodnotu.
+                aktualizujProgres(zisk2026);
+
+            }
+
+        function aktualizujProgres(aktualni) {
+            // Bezpečnostní pojistka, kdyby náhodou chyběl rok 2026 v datech
+            if (!aktualni) aktualni = 0;
+
+            // Výpočet procent (max 100% pro design baru)
+            let procenta = (aktualni / CIL_2026) * 100;
+            let barProcenta = procenta > 100 ? 100 : procenta;
+
+            // Aktualizace textů
+            document.getElementById('aktualni-stav').innerText = aktualni.toLocaleString('cs-CZ') + ' $';
+            document.getElementById('progress-bar').style.width = barProcenta + '%';
+            document.getElementById('progress-text').innerText = procenta.toFixed(1) + ' %';
+
+            let zbyva = CIL_2026 - aktualni;
+            if (zbyva <= 0) {
+                document.getElementById('zbyva-text').innerHTML = `<span class="text-green-600 font-bold">Cíl splněn! Gratulujeme.</span>`;
+            } else {
+                document.getElementById('zbyva-text').innerHTML = `Do splnění cíle zbývá <span class="text-slate-800 font-bold">${zbyva.toLocaleString('cs-CZ')} $</span>`;
+            }
+
+            // Vypočítat predikci
+            spocitejPredikci(aktualni);
+        }
+
+        function spocitejCas() {
+            const dnes = new Date();
+            const rok = dnes.getFullYear();
+
+            // Omezení logiky – pokud si aplikaci uživatel prohlíží v jiném roce, 
+            // natvrdo nastavíme parametry na konec/začátek 2026, ať predikce dává smysl.
+            let cilovyRokDate = dnes;
+            if (rok > 2026) cilovyRokDate = new Date(2026, 11, 31);
+            if (rok < 2026) cilovyRokDate = new Date(2026, 0, 1);
+
+            const startRoku = new Date(cilovyRokDate.getFullYear(), 0, 1);
+            const konecRoku = new Date(cilovyRokDate.getFullYear(), 11, 31, 23, 59, 59);
+
+            const celkemDni = (konecRoku - startRoku) / (1000 * 60 * 60 * 24);
+            const ubehloDni = (cilovyRokDate - startRoku) / (1000 * 60 * 60 * 24);
+
+            let procentoRoku = (ubehloDni / celkemDni) * 100;
+            if (procentoRoku > 100) procentoRoku = 100;
+            if (procentoRoku < 0) procentoRoku = 0;
+
+            document.getElementById('dny-procenta').innerText = procentoRoku.toFixed(0) + ' %';
+            document.getElementById('cas-bar').style.width = procentoRoku + '%';
+
+            return { ubehloDni, celkemDni, jePo2026: rok > 2026, jePred2026: rok < 2026 };
+        }
+
+        function spocitejPredikci(aktualniHodnota) {
+            const cas = spocitejCas();
+            let predikce = 0;
+
+            if (cas.jePred2026) {
+                document.getElementById('predikce-castka').innerText = "Čeká na začátek roku";
+                return;
+            }
+
+            if (cas.jePo2026) {
+                document.getElementById('predikce-castka').innerText = aktualniHodnota.toLocaleString('cs-CZ') + ' $';
+                document.getElementById('predikce-popis').innerText = "Rok 2026 již skončil.";
+                return;
+            }
+
+            // Tempo = peníze / uplynulé dny
+            // Predikce = tempo * celkový počet dnů v roce
+            if (cas.ubehloDni > 0) {
+                const denniTempo = aktualniHodnota / cas.ubehloDni;
+                predikce = denniTempo * cas.celkemDni;
+            }
+
+            const predikceEl = document.getElementById('predikce-castka');
+            predikceEl.innerText = predikce.toFixed(0).toLocaleString('cs-CZ') + ' $';
+
+            // Změna barvy, pokud predikce vychází pod cíl
+            if (predikce >= CIL_2026) {
+                predikceEl.classList.add("text-green-400");
+                predikceEl.classList.remove("text-white");
+            } else {
+                predikceEl.classList.add("text-amber-400");
+                predikceEl.classList.remove("text-white");
+            }
+        }
+
+    </script>
+</body>
+
+</html>
