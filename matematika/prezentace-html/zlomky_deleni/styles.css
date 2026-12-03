@@ -1,0 +1,425 @@
+:root {
+    --ink: #18324b;
+    --accent: #087e8b;
+    --accent-alt: #c8553d;
+    --paper: #f5f8fc;
+    --card: #ffffff;
+    --muted: #52677c;
+    --border: #d7e3ee;
+}
+
+body {
+    background: var(--paper);
+}
+
+.reveal {
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 30px;
+}
+
+.reveal h1,
+.reveal h2 {
+    color: var(--ink);
+    font-weight: 700;
+    text-transform: none;
+}
+
+.reveal h1 {
+    font-size: 2.2em;
+    margin-bottom: 0.35em;
+}
+
+.reveal h2 {
+    font-size: 1.5em;
+    margin-top: 0.15em;
+    margin-bottom: 0.5em;
+}
+
+.reveal .accent {
+    color: var(--accent);
+}
+
+.reveal .accent-alt {
+    color: var(--accent-alt);
+}
+
+.reveal .subtitle {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin-top: -0.25em;
+    margin-bottom: 0.7em;
+}
+
+.reveal .slides section {
+    padding: 1.2rem 3rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.reveal .slides section > video {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 62vh;
+    margin: 0.35em auto 0;
+    border-radius: 0.25em;
+    object-fit: contain;
+}
+
+.reveal .lesson {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.2em;
+    text-align: left;
+}
+
+.reveal .lesson p {
+    font-size: 0.98em;
+    line-height: 1.45;
+    margin: 0 0 0.65em;
+}
+
+.reveal .lesson img,
+.reveal .lesson video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 58vh;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.reveal .lesson img {
+    background: var(--card);
+    border-radius: 0.25em;
+}
+
+.reveal .lesson video {
+    border-radius: 0.25em;
+}
+
+.reveal .controls,
+.reveal .progress {
+    color: var(--accent);
+}
+
+/* Cards & callouts */
+.reveal .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--accent);
+    border-radius: 0.35em;
+    padding: 0.75em 1em;
+    margin: 0.45em 0;
+    box-shadow: 0 4px 14px rgba(24, 50, 75, 0.06);
+}
+
+.reveal .card.warn {
+    border-left-color: var(--accent-alt);
+    background: #fff8f6;
+    font-size: 0.88em;
+}
+
+.reveal .card-label {
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25em;
+}
+
+/* Mathematical expressions & stacked fractions */
+.reveal .math-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    font-size: 1.25em;
+    font-weight: 600;
+    margin: 0.35em 0;
+}
+
+.reveal .math-row.left {
+    justify-content: flex-start;
+}
+
+.reveal .math-row.large {
+    font-size: 1.55em;
+}
+
+.reveal .math-pairs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0.7em 1.2em;
+    font-size: 1.15em;
+    font-weight: 600;
+    margin: 0.3em 0;
+}
+
+.reveal .math-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32em;
+}
+
+.reveal .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.15;
+    margin: 0 0.12em;
+}
+
+.reveal .frac .num {
+    padding: 0 0.28em 0.12em;
+    border-bottom: 2.5px solid var(--ink);
+    text-align: center;
+    min-width: 1.2em;
+}
+
+.reveal .frac .den {
+    padding: 0.12em 0.28em 0;
+    text-align: center;
+    min-width: 1.2em;
+}
+
+.reveal .mixed {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1em;
+}
+
+.reveal .op {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.reveal .arrow-op {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* Cross-cancellation styling */
+.reveal .cancel-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15em;
+}
+
+.reveal .strike {
+    position: relative;
+    display: inline-block;
+    color: var(--muted);
+}
+
+.reveal .strike::after {
+    content: "";
+    position: absolute;
+    left: -0.1em;
+    right: -0.1em;
+    top: 50%;
+    height: 3px;
+    background: var(--accent);
+    transform: rotate(-24deg);
+    border-radius: 2px;
+}
+
+.reveal .strike.alt::after {
+    background: var(--accent-alt);
+}
+
+.reveal .reduced {
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.reveal .reduced.alt {
+    color: var(--accent-alt);
+}
+
+/* Comparison cards */
+.reveal .compare-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+}
+
+/* Step-by-step worked examples */
+.reveal .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65em;
+    margin-top: 0.2em;
+    text-align: left;
+}
+
+.reveal .step-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.9em;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.35em;
+    padding: 0.65em 1em;
+    box-shadow: 0 4px 14px rgba(24, 50, 75, 0.05);
+}
+
+.reveal .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75em;
+    height: 1.75em;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+.reveal .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+}
+
+.reveal .step-desc {
+    font-size: 0.85em;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Practice grid */
+.reveal .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8em 1.2em;
+    margin-top: 0.25em;
+}
+
+.reveal .practice-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.35em;
+    padding: 0.55em 0.95em;
+    box-shadow: 0 4px 12px rgba(24, 50, 75, 0.05);
+}
+
+.reveal .practice-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.reveal .practice-idx {
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 1.4em;
+}
+
+.reveal .practice-ans {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--accent);
+    font-weight: 700;
+    background: #eaf6f7;
+    padding: 0.2em 0.6em;
+    border-radius: 0.3em;
+}
+
+/* Summary cards on closing slide */
+.reveal .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9em;
+    margin: 0.35em 0 0.7em;
+    text-align: left;
+}
+
+.reveal .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--accent);
+    border-radius: 0.35em;
+    padding: 0.9em 1em;
+    box-shadow: 0 4px 14px rgba(24, 50, 75, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+}
+
+.reveal .summary-card.alt {
+    border-top-color: var(--accent-alt);
+}
+
+.reveal .summary-card h3 {
+    margin: 0;
+    font-size: 0.95em;
+    color: var(--ink);
+    text-transform: none;
+}
+
+.reveal .summary-card p {
+    margin: 0;
+    font-size: 0.78em;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.reveal .cross-diagram {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    display: block;
+    margin: 0.35em auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.35em;
+    padding: 0.3em;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .reveal {
+        font-size: 24px;
+        max-width: 100%;
+        padding: 0 0.5rem;
+    }
+
+    .reveal .slides section {
+        padding: 0.8rem 1rem;
+    }
+
+    .reveal .lesson,
+    .reveal .practice-grid,
+    .reveal .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5em;
+    }
+
+    .reveal .lesson img,
+    .reveal .lesson video {
+        max-height: 40vh;
+    }
+}
