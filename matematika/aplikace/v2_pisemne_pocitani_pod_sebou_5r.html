@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Písemné počítání s číselníkem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            touch-action: manipulation;
+        }
+
+        .math-grid-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background: white;
+            border-radius: 1.5rem;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin: 0 auto;
+            min-height: 442px;
+            display: flex;
+            align-items: center;
+        }
+
+        .math-grid {
+            --cell-w: 3.5rem;
+            --cell-h: 4rem;
+            --cell-font: 2.25rem;
+            --input-font: 2rem;
+            --carry-size: 2.5rem;
+            --carry-font: 1.25rem;
+            display: grid;
+            gap: 0.5rem;
+            margin: auto;
+            padding: 2rem;
+            align-content: center;
+        }
+
+        .math-grid.no-carry {
+            --cell-w: 3.85rem;
+            --cell-h: 4.35rem;
+            --cell-font: 2.55rem;
+            --input-font: 2.3rem;
+        }
+
+        .math-grid.compact-md {
+            --cell-w: 3rem;
+            --cell-h: 3.5rem;
+            --cell-font: 1.9rem;
+            --input-font: 1.75rem;
+            --carry-size: 2.15rem;
+            --carry-font: 1.1rem;
+            gap: 0.375rem;
+            padding: 1.5rem;
+        }
+
+        .math-grid.compact-md.no-carry {
+            --cell-w: 3.35rem;
+            --cell-h: 3.95rem;
+            --cell-font: 2.25rem;
+            --input-font: 2.05rem;
+        }
+
+        .math-grid.compact-sm {
+            --cell-w: 2.5rem;
+            --cell-h: 3.1rem;
+            --cell-font: 1.6rem;
+            --input-font: 1.5rem;
+            --carry-size: 1.9rem;
+            --carry-font: 1rem;
+            gap: 0.25rem;
+            padding: 1.25rem;
+        }
+
+        .math-grid.compact-sm.no-carry {
+            --cell-w: 2.9rem;
+            --cell-h: 3.6rem;
+            --cell-font: 2rem;
+            --input-font: 1.85rem;
+            gap: 0.3rem;
+            padding: 1.5rem;
+        }
+
+        .math-cell {
+            width: var(--cell-w);
+            height: var(--cell-h);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--cell-font);
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .math-cell.sign-cell {
+            color: #6b7280;
+            justify-content: flex-start;
+        }
+
+        .math-cell.divider-row {
+            border-bottom: 4px solid #1f2937;
+            padding-bottom: 0.5rem;
+        }
+
+        .math-cell.hidden {
+            display: none;
+        }
+
+        .math-input {
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: var(--input-font);
+            font-weight: 700;
+            font-family: monospace;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: all 0.2s;
+            background: #f9fafb;
+            color: #111827;
+            cursor: pointer;
+        }
+
+        .math-input:focus, .math-input.active-cell {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+        .math-input.correct {
+            border-color: #10b981;
+            background-color: #ecfdf5;
+            color: #047857;
+        }
+
+        .math-input.incorrect {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .carry-input {
+            width: var(--carry-size);
+            height: var(--carry-size);
+            text-align: center;
+            font-size: var(--carry-font);
+            font-weight: 600;
+            font-family: monospace;
+            border: 2px dashed #9ca3af;
+            border-radius: 0.5rem;
+            outline: none;
+            color: #4b5563;
+            background: transparent;
+            margin: auto;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .carry-input:focus, .carry-input.active-cell {
+            border-color: #3b82f6;
+            border-style: solid;
+            background: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .numpad-btn {
+            background-color: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 1rem;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.1s;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .numpad-btn:active {
+            transform: scale(0.95);
+            background-color: #e5e7eb;
+            border-color: #d1d5db;
+        }
+
+        .numpad-btn.action-btn {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-4 md:p-6">
+
+    <div class="max-w-7xl mx-auto w-full flex flex-col gap-6">
+
+        <!-- Header & Controls -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200">
+            <h1 class="text-3xl font-bold text-gray-800 mb-4 text-center">Písemné počítání</h1>
+
+            <div class="flex flex-wrap gap-4 items-end justify-center">
+                <!-- Operation Selection -->
+                <div class="w-full sm:w-auto flex-1 min-w-[150px]">
+                    <label for="operation" class="block text-sm font-semibold text-gray-700 mb-1">Operace</label>
+                    <select id="operation" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-lg font-medium">
+                        <option value="+">Sčítání (+)</option>
+                        <option value="-">Odčítání (−)</option>
+                        <option value="*">Násobení (×)</option>
+                    </select>
+                </div>
+
+                <!-- Digits Selection 1 -->
+                <div class="w-full sm:w-auto flex-1 min-w-[150px]">
+                    <label for="digits-1" class="block text-sm font-semibold text-gray-700 mb-1">Cifer 1. čísla (1–6)</label>
+                    <select id="digits-1" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-lg font-medium">
+                        <option value="1">1 cifra</option>
+                        <option value="2">2 cifry</option>
+                        <option value="3" selected>3 cifry</option>
+                        <option value="4">4 cifry</option>
+                        <option value="5">5 cifer</option>
+                        <option value="6">6 cifer</option>
+                    </select>
+                </div>
+
+                <!-- Digits Selection 2 -->
+                <div class="w-full sm:w-auto flex-1 min-w-[150px]">
+                    <label for="digits-2" class="block text-sm font-semibold text-gray-700 mb-1">Cifer 2. čísla (1–4)</label>
+                    <select id="digits-2" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-lg font-medium">
+                        <option value="1">1 cifra</option>
+                        <option value="2" selected>2 cifry</option>
+                        <option value="3">3 cifry</option>
+                        <option value="4">4 cifry</option>
+                    </select>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="w-full sm:w-auto shrink-0">
+                    <button type="button" onclick="generateProblemFromSettings()" class="w-full bg-blue-600 text-white font-bold text-lg py-3 px-8 rounded-xl shadow-md hover:bg-blue-700 transition active:scale-95 flex items-center justify-center gap-2 h-[52px]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21v-5h5"/></svg>
+                        Nová úloha
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carry Row Toggle -->
+            <div class="mt-4 pt-3 border-t border-gray-100 flex justify-center">
+                <label for="show-carry" class="inline-flex items-center gap-2.5 cursor-pointer select-none text-sm font-medium text-gray-700 hover:text-gray-900">
+                    <input type="checkbox" id="show-carry" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                    <span>Zobrazit řádek pro poznámky (přenosy)</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Main Workspace & Numpad Layout -->
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+            <!-- Left Area: Math Board -->
+            <div class="flex-grow w-full min-w-0 flex flex-col items-center">
+                <div id="workspace-container" class="w-full relative">
+                    <!-- Dynamic Grid injected here by JS -->
+                </div>
+
+                <div class="mt-6 flex flex-col items-center gap-4 w-full">
+                    <button type="button" id="check-btn" onclick="checkResult()" class="bg-emerald-500 text-white font-bold text-2xl py-4 px-12 rounded-2xl shadow-lg hover:bg-emerald-600 hover:shadow-xl transition transform active:scale-95 hidden w-full max-w-md">
+                        Zkontrolovat
+                    </button>
+                    <div id="feedback-message" aria-live="polite" class="text-2xl font-bold text-center min-h-[40px] transition-opacity duration-300 opacity-0"></div>
+                </div>
+            </div>
+
+            <!-- Right Area: Interactive Numpad -->
+            <div class="w-full lg:w-96 shrink-0 bg-white p-6 rounded-3xl shadow-md border border-gray-200">
+                <h2 class="text-center font-bold text-gray-500 mb-4 uppercase tracking-wider text-sm">Číselník pro zadávání</h2>
+                <div class="grid grid-cols-3 gap-3" id="numpad">
+                    <button type="button" class="numpad-btn" data-digit="1">1</button>
+                    <button type="button" class="numpad-btn" data-digit="2">2</button>
+                    <button type="button" class="numpad-btn" data-digit="3">3</button>
+
+                    <button type="button" class="numpad-btn" data-digit="4">4</button>
+                    <button type="button" class="numpad-btn" data-digit="5">5</button>
+                    <button type="button" class="numpad-btn" data-digit="6">6</button>
+
+                    <button type="button" class="numpad-btn" data-digit="7">7</button>
+                    <button type="button" class="numpad-btn" data-digit="8">8</button>
+                    <button type="button" class="numpad-btn" data-digit="9">9</button>
+
+                    <button type="button" class="numpad-btn action-btn text-red-500" data-action="clear" title="Vymazat vše" aria-label="Vymazat vše">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                    </button>
+                    <button type="button" class="numpad-btn" data-digit="0">0</button>
+                    <button type="button" class="numpad-btn action-btn text-blue-600" data-action="backspace" title="Krok zpět (Vymazat)" aria-label="Vymazat číslici">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" x2="12" y1="9" y2="15"/><line x1="12" x2="18" y1="9" y2="15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // State variables
+        let currentNum1 = 0;
+        let currentNum2 = 0;
+        let currentOp = '+';
+        let currentResult = 0;
+        let activeInputElement = null;
+        let allInputElements = [];
+        let carryInputElements = [];
+        let resultRows = []; // Array of rows (each row is left-to-right array of result inputs)
+        let feedbackTimer = null;
+
+        const workspaceContainer = document.getElementById('workspace-container');
+        const checkBtn = document.getElementById('check-btn');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const showCarryCheckbox = document.getElementById('show-carry');
+
+        // Helper: Generate random integer based on number of digits
+        function getRandomIntByDigits(digits) {
+            if (digits === 1) return Math.floor(Math.random() * 9) + 1;
+            const min = Math.pow(10, digits - 1);
+            const max = Math.pow(10, digits) - 1;
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // Generate problem based on UI settings
+        function generateProblemFromSettings() {
+            clearFeedback();
+            currentOp = document.getElementById('operation').value;
+            const digits1 = parseInt(document.getElementById('digits-1').value, 10);
+            const digits2 = parseInt(document.getElementById('digits-2').value, 10);
+
+            currentNum1 = getRandomIntByDigits(digits1);
+            currentNum2 = getRandomIntByDigits(digits2);
+
+            // Ensure top number >= bottom number for subtraction to avoid negative results
+            if (currentOp === '-' && currentNum1 < currentNum2) {
+                [currentNum1, currentNum2] = [currentNum2, currentNum1];
+            }
+
+            renderWorkspace();
+        }
+
+        function clearFeedback() {
+            if (feedbackTimer) {
+                clearTimeout(feedbackTimer);
+                feedbackTimer = null;
+            }
+            feedbackMessage.style.opacity = '0';
+            feedbackTimer = setTimeout(() => {
+                feedbackMessage.textContent = '';
+                feedbackTimer = null;
+            }, 300);
+        }
+
+        function calculateExpectedResult(n1, n2, op) {
+            if (op === '+') return n1 + n2;
+            if (op === '-') return n1 - n2;
+            if (op === '*') return n1 * n2;
+            return 0;
+        }
+
+        function padLeft(arr, targetLength) {
+            const padded = Array(targetLength).fill('');
+            const startIndex = targetLength - arr.length;
+            for (let i = 0; i < arr.length; i++) {
+                padded[startIndex + i] = arr[i];
+            }
+            return padded;
+        }
+
+        function renderWorkspace() {
+            workspaceContainer.innerHTML = '';
+            checkBtn.classList.remove('hidden');
+            activeInputElement = null;
+            allInputElements = [];
+            carryInputElements = [];
+            resultRows = [];
+
+            const str1 = currentNum1.toString();
+            const str2 = currentNum2.toString();
+            currentResult = calculateExpectedResult(currentNum1, currentNum2, currentOp);
+            const resStr = currentResult.toString();
+
+            // Grid columns: longest number + 1 column for operator sign
+            const cols = Math.max(str1.length, str2.length, resStr.length) + 1;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'math-grid-wrapper';
+
+            const showCarry = showCarryCheckbox.checked;
+
+            const grid = document.createElement('div');
+            grid.className = 'math-grid';
+            if (cols >= 10) {
+                grid.classList.add('compact-sm');
+            } else if (cols >= 8) {
+                grid.classList.add('compact-md');
+            }
+            if (!showCarry) {
+                grid.classList.add('no-carry');
+            }
+            grid.style.gridTemplateColumns = `repeat(${cols}, var(--cell-w))`;
+
+            const createEmptyCell = () => {
+                const div = document.createElement('div');
+                div.className = 'math-cell';
+                return div;
+            };
+
+            let logicalRowIndex = 0;
+
+            // Row 1: Carry Inputs (logical row 0)
+            for (let col = 0; col < cols; col++) {
+                const cell = createEmptyCell();
+                cell.classList.add('carry-cell');
+                if (!showCarry) cell.classList.add('hidden');
+                if (col > 0) {
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.inputMode = 'none';
+                    input.maxLength = 1;
+                    input.autocomplete = 'off';
+                    input.className = 'carry-input';
+                    input.dataset.row = String(logicalRowIndex);
+                    input.dataset.col = String(col);
+                    input.setAttribute('aria-label', `Přenos sloupec ${col}`);
+                    cell.appendChild(input);
+                    carryInputElements.push(input);
+                    allInputElements.push(input);
+                }
+                grid.appendChild(cell);
+            }
+            logicalRowIndex++;
+
+            // Row 2: Number 1
+            const num1Cells = padLeft(str1.split(''), cols);
+            num1Cells.forEach(char => {
+                const cell = createEmptyCell();
+                cell.textContent = char;
+                grid.appendChild(cell);
+            });
+
+            // Row 3: Number 2 & Sign
+            const num2Cells = padLeft(str2.split(''), cols);
+            const signChar = currentOp === '*' ? '×' : (currentOp === '-' ? '−' : '+');
+            num2Cells[0] = signChar;
+
+            num2Cells.forEach((char, index) => {
+                const cell = createEmptyCell();
+                cell.textContent = char;
+                if (index === 0) cell.classList.add('sign-cell');
+                cell.classList.add('divider-row');
+                grid.appendChild(cell);
+            });
+
+            // Helper to append a row of result inputs
+            const appendResultRow = (cells, hasBottomDivider = false) => {
+                const rowInputs = [];
+                cells.forEach((expectedChar, colIndex) => {
+                    const cell = createEmptyCell();
+                    if (hasBottomDivider) {
+                        cell.classList.add('divider-row');
+                    }
+                    if (expectedChar !== '') {
+                        const input = createResultInput(expectedChar, logicalRowIndex, colIndex);
+                        cell.appendChild(input);
+                        rowInputs.push(input);
+                        allInputElements.push(input);
+                    }
+                    grid.appendChild(cell);
+                });
+                if (rowInputs.length > 0) {
+                    resultRows.push(rowInputs);
+                    logicalRowIndex++;
+                }
+            };
+
+            if (currentOp === '*' && str2.length > 1) {
+                // Multi-digit multiplication partial products
+                for (let i = 0; i < str2.length; i++) {
+                    const digit = parseInt(str2[str2.length - 1 - i], 10);
+                    const intermediateResult = (currentNum1 * digit).toString();
+                    const cells = Array(cols).fill('');
+
+                    for (let j = 0; j < intermediateResult.length; j++) {
+                        cells[cols - 1 - i - (intermediateResult.length - 1 - j)] = intermediateResult[j];
+                    }
+
+                    appendResultRow(cells, i === str2.length - 1);
+                }
+
+                // Final sum row
+                appendResultRow(padLeft(resStr.split(''), cols), false);
+            } else {
+                // Simple operations (+, -, or 1-digit *)
+                appendResultRow(padLeft(resStr.split(''), cols), false);
+            }
+
+            wrapper.appendChild(grid);
+            workspaceContainer.appendChild(wrapper);
+
+            setupInputInteraction();
+        }
+
+        function createResultInput(expectedChar, rowIdx, colIdx) {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.inputMode = 'none';
+            input.maxLength = 1;
+            input.autocomplete = 'off';
+            input.className = 'math-input result-input';
+            input.dataset.expected = expectedChar;
+            input.dataset.row = String(rowIdx);
+            input.dataset.col = String(colIdx);
+            input.setAttribute('aria-label', `Výsledek řádek ${rowIdx}, sloupec ${colIdx}`);
+            return input;
+        }
+
+        function focusFirstResultInput() {
+            if (resultRows.length > 0 && resultRows[0].length > 0) {
+                const firstRow = resultRows[0];
+                setActiveInput(firstRow[firstRow.length - 1]);
+            }
+        }
+
+        function setupInputInteraction() {
+            allInputElements.forEach((input) => {
+                input.addEventListener('focus', () => {
+                    setActiveInput(input);
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    // Allow browser shortcuts (Ctrl/Cmd/Alt) and Tab navigation
+                    if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') {
+                        return;
+                    }
+
+                    if (/^[0-9]$/.test(e.key)) {
+                        e.preventDefault();
+                        handleNumpadInput(e.key);
+                    } else if (e.key === 'Backspace') {
+                        e.preventDefault();
+                        handleNumpadAction('backspace');
+                    } else if (e.key === 'Delete') {
+                        e.preventDefault();
+                        if (activeInputElement) {
+                            activeInputElement.value = '';
+                            activeInputElement.classList.remove('correct', 'incorrect');
+                        }
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        moveFocusHorizontal('left');
+                    } else if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        moveFocusHorizontal('right');
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        moveFocusVertical('up');
+                    } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        moveFocusVertical('down');
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        checkResult();
+                    } else if (e.key.length === 1) {
+                        // Block non-numeric printable characters
+                        e.preventDefault();
+                    }
+                });
+            });
+
+            // Start at the rightmost cell of the first result row (first partial product or final result)
+            focusFirstResultInput();
+        }
+
+        function setActiveInput(el) {
+            if (activeInputElement) {
+                activeInputElement.classList.remove('active-cell');
+            }
+            activeInputElement = el;
+            if (activeInputElement) {
+                activeInputElement.classList.add('active-cell');
+                activeInputElement.focus({ preventScroll: true });
+            }
+        }
+
+        function findResultPosition(el) {
+            for (let r = 0; r < resultRows.length; r++) {
+                const c = resultRows[r].indexOf(el);
+                if (c !== -1) return { r, c };
+            }
+            return null;
+        }
+
+        function handleNumpadInput(numberStr) {
+            if (!activeInputElement) return;
+
+            activeInputElement.value = numberStr;
+            activeInputElement.classList.remove('correct', 'incorrect');
+
+            // Auto-advance for result inputs: right-to-left within a row, then to rightmost cell of next row
+            const pos = findResultPosition(activeInputElement);
+            if (pos) {
+                if (pos.c > 0) {
+                    setActiveInput(resultRows[pos.r][pos.c - 1]);
+                } else if (pos.r + 1 < resultRows.length) {
+                    const nextRow = resultRows[pos.r + 1];
+                    setActiveInput(nextRow[nextRow.length - 1]);
+                }
+            }
+        }
+
+        function handleNumpadAction(action) {
+            if (action === 'clear') {
+                allInputElements.forEach(input => {
+                    input.value = '';
+                    input.classList.remove('correct', 'incorrect');
+                });
+                clearFeedback();
+                focusFirstResultInput();
+            } else if (action === 'backspace') {
+                if (!activeInputElement) return;
+
+                if (activeInputElement.value !== '') {
+                    activeInputElement.value = '';
+                    activeInputElement.classList.remove('correct', 'incorrect');
+                } else {
+                    // Move back to the previously typed digit
+                    const pos = findResultPosition(activeInputElement);
+                    if (pos) {
+                        if (pos.c + 1 < resultRows[pos.r].length) {
+                            setActiveInput(resultRows[pos.r][pos.c + 1]);
+                        } else if (pos.r > 0) {
+                            setActiveInput(resultRows[pos.r - 1][0]);
+                        }
+                    } else {
+                        moveFocusHorizontal('right');
+                    }
+                }
+            }
+        }
+
+        function moveFocusHorizontal(direction) {
+            if (!activeInputElement) return;
+
+            // Carry row navigation
+            const carryIdx = carryInputElements.indexOf(activeInputElement);
+            if (carryIdx !== -1) {
+                if (direction === 'left' && carryIdx > 0) {
+                    setActiveInput(carryInputElements[carryIdx - 1]);
+                } else if (direction === 'right' && carryIdx < carryInputElements.length - 1) {
+                    setActiveInput(carryInputElements[carryIdx + 1]);
+                }
+                return;
+            }
+
+            // Result row navigation
+            const pos = findResultPosition(activeInputElement);
+            if (pos) {
+                if (direction === 'left') {
+                    if (pos.c > 0) {
+                        setActiveInput(resultRows[pos.r][pos.c - 1]);
+                    } else if (pos.r + 1 < resultRows.length) {
+                        const nextRow = resultRows[pos.r + 1];
+                        setActiveInput(nextRow[nextRow.length - 1]);
+                    }
+                } else if (direction === 'right') {
+                    if (pos.c + 1 < resultRows[pos.r].length) {
+                        setActiveInput(resultRows[pos.r][pos.c + 1]);
+                    } else if (pos.r > 0) {
+                        setActiveInput(resultRows[pos.r - 1][0]);
+                    }
+                }
+            }
+        }
+
+        function moveFocusVertical(direction) {
+            if (!activeInputElement) return;
+
+            const curRow = parseInt(activeInputElement.dataset.row, 10);
+            const curCol = parseInt(activeInputElement.dataset.col, 10);
+
+            const candidates = allInputElements.filter(el => {
+                if (el.closest('.hidden')) return false;
+                const r = parseInt(el.dataset.row, 10);
+                return direction === 'up' ? r < curRow : r > curRow;
+            });
+            if (candidates.length === 0) return;
+
+            const targetRow = direction === 'up'
+                ? Math.max(...candidates.map(el => parseInt(el.dataset.row, 10)))
+                : Math.min(...candidates.map(el => parseInt(el.dataset.row, 10)));
+
+            const rowCandidates = candidates.filter(el => parseInt(el.dataset.row, 10) === targetRow);
+            rowCandidates.sort((a, b) =>
+                Math.abs(parseInt(a.dataset.col, 10) - curCol) -
+                Math.abs(parseInt(b.dataset.col, 10) - curCol)
+            );
+            setActiveInput(rowCandidates[0]);
+        }
+
+        function checkResult() {
+            if (feedbackTimer) {
+                clearTimeout(feedbackTimer);
+                feedbackTimer = null;
+            }
+
+            const inputs = document.querySelectorAll('.result-input');
+            let allCorrect = true;
+            let anyEmpty = false;
+
+            inputs.forEach(input => {
+                const expected = input.dataset.expected;
+                const value = input.value.trim();
+
+                input.classList.remove('correct', 'incorrect');
+
+                if (value === '') {
+                    anyEmpty = true;
+                    allCorrect = false;
+                } else if (value === expected) {
+                    input.classList.add('correct');
+                } else {
+                    input.classList.add('incorrect');
+                    allCorrect = false;
+                }
+            });
+
+            feedbackMessage.style.opacity = '1';
+
+            if (allCorrect && !anyEmpty) {
+                feedbackMessage.textContent = '🎉 Výborně! Správný výsledek. 🎉';
+                feedbackMessage.className = 'text-3xl font-bold text-center mt-4 text-emerald-600 transition-opacity duration-300 opacity-100';
+
+                if (activeInputElement) {
+                    activeInputElement.classList.remove('active-cell');
+                    activeInputElement.blur();
+                    activeInputElement = null;
+                }
+            } else if (anyEmpty) {
+                feedbackMessage.textContent = 'Doplň všechna políčka výsledku.';
+                feedbackMessage.className = 'text-2xl font-bold text-center mt-4 text-amber-500 transition-opacity duration-300 opacity-100';
+            } else {
+                feedbackMessage.textContent = 'Něco je špatně. Zkus to opravit.';
+                feedbackMessage.className = 'text-2xl font-bold text-center mt-4 text-red-500 transition-opacity duration-300 opacity-100';
+            }
+        }
+
+        // Setup numpad without stealing focus from active input
+        function setupNumpad() {
+            const numpad = document.getElementById('numpad');
+            numpad.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button')) {
+                    e.preventDefault();
+                }
+            });
+            numpad.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                if (btn.dataset.digit !== undefined) {
+                    handleNumpadInput(btn.dataset.digit);
+                } else if (btn.dataset.action) {
+                    handleNumpadAction(btn.dataset.action);
+                }
+            });
+        }
+
+        // Initial setup
+        window.addEventListener('DOMContentLoaded', () => {
+            setupNumpad();
+
+            document.getElementById('operation').addEventListener('change', (e) => {
+                const op = e.target.value;
+                const d2Select = document.getElementById('digits-2');
+
+                if (op === '*' && parseInt(d2Select.value, 10) > 3) {
+                    d2Select.value = '2';
+                }
+            });
+
+            showCarryCheckbox.addEventListener('change', () => {
+                const show = showCarryCheckbox.checked;
+                const grid = workspaceContainer.querySelector('.math-grid');
+                if (grid) {
+                    grid.classList.toggle('no-carry', !show);
+                }
+                workspaceContainer.querySelectorAll('.carry-cell').forEach(cell => {
+                    cell.classList.toggle('hidden', !show);
+                });
+                if (!show && activeInputElement && activeInputElement.classList.contains('carry-input')) {
+                    focusFirstResultInput();
+                }
+            });
+
+            generateProblemFromSettings();
+        });
+    </script>
+</body>
+</html>
