@@ -9,7 +9,7 @@
 #let trojka-od = calc.round(max-body * 0.4)
 #let ctyrka-od = calc.round(max-body * 0.25)
 
-#let answer(a, b) = text(fill: rgb("#c00000"))[$frac(#text(str(a)), #text(str(b)))$]
+#let answer(a, b) = text(fill: rgb("#c00000"))[$#text(str(a))/#text(str(b))$]
 
 #let variant-box(title: "Varianta A", body) = {
   block(
@@ -61,23 +61,23 @@
     #set text(size: 16pt, lang: "cs")
     #columns(2)[
       #set enum(spacing: 1.2cm)
-      + $frac(2,3) : frac(4,9) = #answer(3, 2)$
-      + $frac(3,5) : frac(6,25) = #answer(5, 2)$
-      + $frac(4,7) : frac(14,28) = #answer(8, 7)$
-      + $frac(5,6) : frac(10,18) = #answer(3, 2)$
-      + $frac(7,8) : frac(21,32) = #answer(4, 3)$
-      + $frac(3,4) : frac(9,16) = #answer(4, 3)$
-      + $frac(6,7) : frac(12,49) = #answer(7, 2)$
-      + $frac(8,9) : frac(32,27) = #answer(3, 4)$
+      + $2/3 : 8/15 = #answer(5, 4)$
+      + $3/5 : 6/25 = #answer(5, 2)$
+      + $4/7 : 14/28 = #answer(8, 7)$
+      + $5/6 : 1/2 = #answer(5, 3)$
+      + $7/8 : 1/2 = #answer(7, 4)$
+      + $3/4 : 1/3 = #answer(9, 4)$
+      + $6/7 : 12/49 = #answer(7, 2)$
+      + $8/9 : 32/27 = #answer(3, 4)$
       #colbreak()
-      9. $frac(9,10) : frac(36,50) = #answer(5, 4)$
-      + $frac(5,8) : frac(15,32) = #answer(4, 3)$
-      + $frac(4,9) : frac(8,27) = #answer(3, 2)$
-      + $frac(7,12) : frac(14,36) = #answer(3, 2)$
-      + $frac(8,15) : frac(16,45) = #answer(3, 2)$
-      + $frac(3,7) : frac(9,49) = #answer(7, 3)$
-      + $frac(10,21) : frac(20,63) = #answer(3, 2)$
-      + $frac(2,5) : frac(6,25) = #answer(5, 3)$
+      9. $9/10 : 36/50 = #answer(5, 4)$
+      + $5/8 : 15/32 = #answer(4, 3)$
+      + $4/9 : 5/9 = #answer(4, 5)$
+      + $7/12 : 1/3 = #answer(7, 4)$
+      + $8/15 : 8/9 = #answer(3, 5)$
+      + $3/7 : 9/49 = #answer(7, 3)$
+      + $10/21 : 5/6 = #answer(4, 7)$
+      + $2/5 : 6/25 = #answer(5, 3)$
     ]
   ]),
   variant-box(title: "Řešení – Varianta B", [
@@ -85,23 +85,23 @@
     #set text(size: 16pt, lang: "cs")
     #columns(2)[
       #set enum(spacing: 1.2cm)
-      + $frac(3,8) : frac(9,16) = #answer(2, 3)$
-      + $frac(5,14) : frac(15,28) = #answer(2, 3)$
-      + $frac(7,18) : frac(14,54) = #answer(3, 2)$
-      + $frac(9,16) : frac(18,48) = #answer(3, 2)$
-      + $frac(11,22) : frac(33,44) = #answer(2, 3)$
-      + $frac(12,27) : frac(24,81) = #answer(3, 2)$
-      + $frac(15,35) : frac(30,105) = #answer(3, 2)$
-      + $frac(6,25) : frac(12,75) = #answer(3, 2)$
+      + $3/8 : 9/16 = #answer(2, 3)$
+      + $5/14 : 4/7 = #answer(5, 8)$
+      + $7/18 : 1/3 = #answer(7, 6)$
+      + $9/16 : 5/16 = #answer(9, 5)$
+      + $11/22 : 5/8 = #answer(4, 5)$
+      + $12/27 : 4/5 = #answer(5, 9)$
+      + $15/35 : 5/7 = #answer(3, 5)$
+      + $6/25 : 3/5 = #answer(2, 5)$
       #colbreak()
-      9. $frac(7,9) : frac(14,27) = #answer(3, 2)$
-      + $frac(4,15) : frac(8,45) = #answer(3, 2)$
-      + $frac(5,12) : frac(25,36) = #answer(3, 5)$
-      + $frac(8,21) : frac(16,63) = #answer(3, 2)$
-      + $frac(10,27) : frac(20,81) = #answer(3, 2)$
-      + $frac(13,18) : frac(26,54) = #answer(3, 2)$
-      + $frac(14,25) : frac(21,50) = #answer(4, 3)$
-      + $frac(16,35) : frac(24,55) = #answer(22, 21)$
+      9. $7/9 : 1/3 = #answer(7, 3)$
+      + $4/15 : 4/9 = #answer(3, 5)$
+      + $5/12 : 5/14 = #answer(7, 6)$
+      + $8/21 : 8/15 = #answer(5, 7)$
+      + $10/27 : 2/9 = #answer(5, 3)$
+      + $13/18 : 4/9 = #answer(13, 8)$
+      + $14/25 : 21/50 = #answer(4, 3)$
+      + $16/35 : 24/55 = #answer(22, 21)$
     ]
   ]),
 )
