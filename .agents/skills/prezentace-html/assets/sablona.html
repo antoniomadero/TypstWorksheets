@@ -1,0 +1,188 @@
+<!doctype html>
+<!--
+    ŠABLONA pro HTML prezentace (reveal.js 5.1.0) — ukládá se jako index.html.
+    Ukazuje dostupné komponenty ze styles.css. Nekopíruj obsah mechanicky —
+    vyber jen bloky, které téma potřebuje, a nahraď ukázkový obsah.
+-->
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NÁZEV TÉMATU</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Celá lekce je jeden vertikální stack (navigace šipkou dolů / mezerníkem). -->
+            <section>
+
+                <!-- 1. ÚVOD -->
+                <section>
+                    <h1>Hlavní <span class="accent">téma</span></h1>
+                    <p class="subtitle">Krátká motivační věta</p>
+                    <video data-autoplay controls preload="metadata">
+                        <source src="media/tema_cast_01.mp4" type="video/mp4">
+                        Váš prohlížeč nepodporuje přehrávání videa.
+                    </video>
+                </section>
+
+                <!-- 2. VÝKLAD: text + obrázek/video/SVG ve dvou sloupcích -->
+                <section>
+                    <h2>Co je to <span class="accent">pojem?</span></h2>
+                    <div class="lesson">
+                        <div>
+                            <p>Krátké vysvětlení s <strong class="accent">klíčovým pojmem</strong>.</p>
+                            <div class="card">
+                                <div class="card-label">Pravidlo</div>
+                                <div class="math-row">
+                                    <span class="frac"><span class="num">a</span><span class="den">b</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num">c</span><span class="den">d</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">a &middot; c</span><span class="den">b &middot; d</span></span>
+                                </div>
+                            </div>
+                            <div class="card fragment">
+                                <div class="card-label">Příklad</div>
+                                <div class="math-row">
+                                    <span class="frac"><span class="num">2</span><span class="den">3</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num">4</span><span class="den">5</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num accent">8</span><span class="den accent">15</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <video data-autoplay controls preload="metadata">
+                            <source src="media/tema_cast_02.mp4" type="video/mp4">
+                            Váš prohlížeč nepodporuje přehrávání videa.
+                        </video>
+                    </div>
+                </section>
+
+                <!-- 3. ČASTÉ CHYBY -->
+                <section>
+                    <h2>Na co si dát <span class="accent">pozor?</span></h2>
+                    <div class="compare-box">
+                        <div class="card warn">
+                            <div class="card-label">Častá chyba</div>
+                            <p>Popis chyby se <strong class="accent-alt">zvýrazněním</strong>.</p>
+                        </div>
+                        <div class="card fragment">
+                            <div class="card-label">Správně</div>
+                            <p>Jak postupovat správně.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. ŘEŠENÝ PŘÍKLAD PO KROCÍCH -->
+                <section>
+                    <h2>Ukázka řešení <span class="accent">1</span></h2>
+                    <p class="subtitle">Krok za krokem</p>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-desc">Popis prvního kroku.</p>
+                                <div class="math-row left large">
+                                    <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                    <span class="op">:</span>
+                                    <span class="frac"><span class="num">2</span><span class="den">5</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num accent">5</span><span class="den accent">2</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-desc">Popis druhého kroku (krácení).</p>
+                                <div class="math-row left large">
+                                    <span class="frac">
+                                        <span class="num"><span class="cancel-wrap"><span class="strike">6</span><span class="reduced">3</span></span></span>
+                                        <span class="den"><span class="cancel-wrap"><span class="strike">8</span><span class="reduced">4</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num accent">3</span><span class="den accent">4</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. PROCVIČOVÁNÍ: výsledky se odhalují postupně (fragment) -->
+                <section>
+                    <h2>Zkus <span class="accent">sám</span></h2>
+                    <div class="practice-grid">
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">1.</span>
+                                <div class="math-row">
+                                    <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num">2</span><span class="den">3</span></span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span class="frac"><span class="num">1</span><span class="den">3</span></span>
+                            </div>
+                        </div>
+                        <!-- další .practice-item … -->
+                    </div>
+                </section>
+
+                <!-- 6. SHRNUTÍ -->
+                <section>
+                    <h2>Shrnutí</h2>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>1. První krok</h3>
+                            <p>Stručný popis.</p>
+                        </div>
+                        <div class="summary-card alt">
+                            <h3>2. Druhý krok</h3>
+                            <p>Stručný popis.</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>3. Třetí krok</h3>
+                            <p>Stručný popis.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            for (const video of document.querySelectorAll('video[data-autoplay]')) {
+                video.removeAttribute('data-autoplay');
+            }
+        }
+
+        Reveal.initialize({
+            width: 1600,
+            height: 900,
+            controls: true,
+            progress: true,
+            hash: true,
+            center: false,
+            transition: prefersReducedMotion ? 'none' : 'slide',
+            navigationMode: 'default'
+        });
+    </script>
+</body>
+</html>
