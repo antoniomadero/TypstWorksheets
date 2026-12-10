@@ -64,7 +64,7 @@
       + $frac(2,3) : frac(4,9) = #answer$
       + $frac(3,5) : frac(6,25) = #answer$
       + $frac(4,7) : frac(14,28) = #answer$
-      + $frac(5,6) : frac(15,18) = #answer$
+      + $frac(5,6) : frac(10,18) = #answer$
       + $frac(7,8) : frac(21,32) = #answer$
       + $frac(3,4) : frac(9,16) = #answer$
       + $frac(6,7) : frac(12,49) = #answer$
@@ -72,8 +72,8 @@
       #colbreak()
       9. $frac(9,10) : frac(36,50) = #answer$
       + $frac(5,8) : frac(15,32) = #answer$
-      + $frac(4,9) : frac(12,27) = #answer$
-      + $frac(7,12) : frac(21,36) = #answer$
+      + $frac(4,9) : frac(8,27) = #answer$
+      + $frac(7,12) : frac(14,36) = #answer$
       + $frac(8,15) : frac(16,45) = #answer$
       + $frac(3,7) : frac(9,49) = #answer$
       + $frac(10,21) : frac(20,63) = #answer$
@@ -87,19 +87,19 @@
       #set enum(spacing: 1.2cm)
       + $frac(3,8) : frac(9,16) = #answer$
       + $frac(5,14) : frac(15,28) = #answer$
-      + $frac(7,18) : frac(21,54) = #answer$
-      + $frac(9,16) : frac(27,48) = #answer$
+      + $frac(7,18) : frac(14,54) = #answer$
+      + $frac(9,16) : frac(18,48) = #answer$
       + $frac(11,22) : frac(33,44) = #answer$
       + $frac(12,27) : frac(24,81) = #answer$
-      + $frac(15,35) : frac(45,105) = #answer$
-      + $frac(6,25) : frac(18,75) = #answer$
+      + $frac(15,35) : frac(30,105) = #answer$
+      + $frac(6,25) : frac(12,75) = #answer$
       #colbreak()
       9. $frac(7,9) : frac(14,27) = #answer$
-      + $frac(4,15) : frac(12,45) = #answer$
+      + $frac(4,15) : frac(8,45) = #answer$
       + $frac(5,12) : frac(25,36) = #answer$
       + $frac(8,21) : frac(16,63) = #answer$
       + $frac(10,27) : frac(20,81) = #answer$
-      + $frac(13,18) : frac(39,54) = #answer$
+      + $frac(13,18) : frac(26,54) = #answer$
       + $frac(14,25) : frac(21,50) = #answer$
       + $frac(16,35) : frac(24,55) = #answer$
     ]
