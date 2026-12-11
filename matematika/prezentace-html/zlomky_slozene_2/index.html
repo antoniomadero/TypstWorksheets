@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Složené zlomky — 7. ročník</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <section>
+
+                <!-- 1. ÚVOD -->
+                <section>
+                    <h1>Složené <span class="accent">zlomky</span></h1>
+                    <p class="subtitle">O co jako jde?</p>
+                    <video data-autoplay controls preload="metadata">
+                        <source src="media/slozene_zlomky_cast_1.mp4" type="video/mp4">
+                        Váš prohlížeč nepodporuje přehrávání videa.
+                    </video>
+                </section>
+
+                <!-- 2. PŘEDSTAVENÍ SLOŽENÉHO ZLOMKU -->
+                <section>
+                    <h2>Co je to <span class="accent">složený zlomek?</span></h2>
+                    <div class="lesson">
+                        <div>
+                            <p>Složený zlomek má v <strong class="accent">čitateli</strong>, ve <strong class="accent">jmenovateli</strong> nebo v obou další zlomek.</p>
+                            <div class="card">
+                                <div class="card-label">Hlavní zlomková čára</div>
+                                <p>Je <strong>delší a silnější</strong> — stojí vždy na úrovni znaménka <strong class="accent">=</strong> a znamená <strong>dělení</strong>.</p>
+                            </div>
+                            <div class="card fragment">
+                                <div class="card-label">Jak mohou vypadat?</div>
+                                <div class="math-pairs">
+                                    <span class="frac cplx main-accent">
+                                        <span class="num"><span class="frac"><span class="num">2</span><span class="den">3</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num">4</span><span class="den">5</span></span></span>
+                                    </span>
+                                    <span class="frac cplx main-accent">
+                                        <span class="num"><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>
+                                        <span class="den">2</span>
+                                    </span>
+                                    <span class="frac cplx main-accent">
+                                        <span class="num">5</span>
+                                        <span class="den"><span class="frac"><span class="num">2</span><span class="den">7</span></span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <svg class="cross-diagram" viewBox="0 0 560 400" role="img" aria-label="Schéma složeného zlomku 2/3 lomeno 4/5 s vyznačeným čitatelem, hlavní zlomkovou čárou a jmenovatelem">
+                            <rect x="20" y="20" width="520" height="360" rx="14" fill="#f5f8fc" stroke="#d7e3ee" stroke-width="2" />
+                            <!-- Čitatel 2/3 -->
+                            <text x="155" y="102" text-anchor="middle" font-size="44" font-weight="700" fill="#18324b">2</text>
+                            <line x1="120" y1="118" x2="190" y2="118" stroke="#18324b" stroke-width="3.5" stroke-linecap="round" />
+                            <text x="155" y="162" text-anchor="middle" font-size="44" font-weight="700" fill="#18324b">3</text>
+
+                            <!-- Hlavní zlomková čára -->
+                            <line x1="80" y1="200" x2="230" y2="200" stroke="#087e8b" stroke-width="6" stroke-linecap="round" />
+
+                            <!-- Jmenovatel 4/5 -->
+                            <text x="155" y="266" text-anchor="middle" font-size="44" font-weight="700" fill="#18324b">4</text>
+                            <line x1="120" y1="282" x2="190" y2="282" stroke="#18324b" stroke-width="3.5" stroke-linecap="round" />
+                            <text x="155" y="326" text-anchor="middle" font-size="44" font-weight="700" fill="#18324b">5</text>
+
+                            <!-- Popisky vpravo -->
+                            <line x1="215" y1="118" x2="295" y2="118" stroke="#52677c" stroke-width="2.5" stroke-dasharray="6 5" />
+                            <text x="310" y="114" font-size="24" font-weight="700" fill="#18324b">čitatel</text>
+                            <text x="310" y="142" font-size="19" fill="#52677c">horní zlomek</text>
+
+                            <line x1="242" y1="200" x2="295" y2="200" stroke="#087e8b" stroke-width="3.5" />
+                            <text x="310" y="196" font-size="24" font-weight="700" fill="#087e8b">hlavní čára</text>
+                            <text x="310" y="224" font-size="19" fill="#087e8b">znamená dělení (:)</text>
+
+                            <line x1="215" y1="282" x2="295" y2="282" stroke="#52677c" stroke-width="2.5" stroke-dasharray="6 5" />
+                            <text x="310" y="278" font-size="24" font-weight="700" fill="#18324b">jmenovatel</text>
+                            <text x="310" y="306" font-size="19" fill="#52677c">dolní zlomek</text>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- 3. ÚPRAVA SLOŽENÉHO ZLOMKU -->
+                <section>
+                    <h2>Jak složený zlomek <span class="accent">upravit?</span></h2>
+                    <div class="lesson">
+                        <div>
+                            <div class="card">
+                                <div class="card-label">1. Přepis na dělení (nejjistější)</div>
+                                <div class="math-row">
+                                    <span class="frac cplx main-accent">
+                                        <span class="num"><span class="frac"><span class="num">a</span><span class="den">b</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num">c</span><span class="den">d</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">a</span><span class="den">b</span></span>
+                                    <span class="op accent">:</span>
+                                    <span class="frac"><span class="num">c</span><span class="den">d</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">a</span><span class="den">b</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num accent-alt">d</span><span class="den accent-alt">c</span></span>
+                                </div>
+                            </div>
+                            <div class="card fragment">
+                                <div class="card-label">2. Vnější a vnitřní činitelé</div>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num"><span class="frac"><span class="num accent">a</span><span class="den accent-alt">b</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num accent-alt">c</span><span class="den accent">d</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac">
+                                        <span class="num accent">a &middot; d</span>
+                                        <span class="den accent-alt">b &middot; c</span>
+                                    </span>
+                                </div>
+                                <p class="note"><strong class="accent">Vnější</strong> (nahoře a dole) do čitatele, <strong class="accent-alt">vnitřní</strong> (uprostřed) do jmenovatele.</p>
+                            </div>
+                        </div>
+                        <video data-autoplay controls preload="metadata">
+                            <source src="media/slozene_zlomky_cast_2.mp4" type="video/mp4">
+                            Váš prohlížeč nepodporuje přehrávání videa.
+                        </video>
+                    </div>
+                </section>
+
+                <!-- 4. UKÁZKA 1: ZÁKLADNÍ ÚPRAVA A KRÁCENÍ -->
+                <section>
+                    <h2>Ukázka 1: <span class="accent">Úprava a krácení</span></h2>
+                    <p class="subtitle">Hlavní zlomková čára se změní na dělení, pak krátíme do kříže</p>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-desc">Přepiš složený zlomek na dělení a vynásob převráceným zlomkem.</p>
+                                <div class="math-row left large">
+                                    <span class="frac cplx main-accent">
+                                        <span class="num"><span class="frac"><span class="num">6</span><span class="den">5</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num">9</span><span class="den">10</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">6</span><span class="den">5</span></span>
+                                    <span class="op accent">:</span>
+                                    <span class="frac"><span class="num">9</span><span class="den">10</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">6</span><span class="den">5</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num accent-alt">10</span><span class="den accent-alt">9</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-desc">Zkrať do kříže (6 a 9 třemi; 10 a 5 pěti).</p>
+                                <div class="math-row left large">
+                                    <span class="frac">
+                                        <span class="num"><span class="cancel-wrap"><span class="strike">6</span><span class="reduced">2</span></span></span>
+                                        <span class="den"><span class="cancel-wrap"><span class="strike alt">5</span><span class="reduced alt">1</span></span></span>
+                                    </span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac">
+                                        <span class="num"><span class="cancel-wrap"><span class="strike alt">10</span><span class="reduced alt">2</span></span></span>
+                                        <span class="den"><span class="cancel-wrap"><span class="strike">9</span><span class="reduced">3</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">2 &middot; 2</span><span class="den">1 &middot; 3</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">3</span>
+                            <div class="step-body">
+                                <p class="step-desc">Vynásob a převeď na smíšené číslo.</p>
+                                <div class="math-row left large">
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num accent">4</span><span class="den accent">3</span></span>
+                                    <span class="op">=</span>
+                                    <span class="mixed accent">1<span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. CELÉ ČÍSLO A ČASTÁ CHYBA -->
+                <section>
+                    <h2>Pozor na <span class="accent">celé číslo</span> a hlavní čáru</h2>
+                    <div class="compare-grid">
+                        <div class="card">
+                            <div class="card-label">Trik s jedničkou</div>
+                            <p>Celé číslo napiš jako zlomek se jmenovatelem <strong class="accent">1</strong>.</p>
+                            <div class="math-row">
+                                <span class="frac cplx main-accent">
+                                    <span class="num"><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>
+                                    <span class="den">2</span>
+                                </span>
+                                <span class="op">=</span>
+                                <span class="frac cplx main-accent">
+                                    <span class="num"><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>
+                                    <span class="den"><span class="frac"><span class="num">2</span><span class="den accent">1</span></span></span>
+                                </span>
+                                <span class="op">=</span>
+                                <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                <span class="op">&middot;</span>
+                                <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                                <span class="op">=</span>
+                                <span class="frac"><span class="num accent">3</span><span class="den accent">8</span></span>
+                            </div>
+                            <div class="math-row">
+                                <span class="frac cplx main-accent">
+                                    <span class="num">3</span>
+                                    <span class="den"><span class="frac"><span class="num">4</span><span class="den">5</span></span></span>
+                                </span>
+                                <span class="op">=</span>
+                                <span class="frac cplx main-accent">
+                                    <span class="num"><span class="frac"><span class="num">3</span><span class="den accent">1</span></span></span>
+                                    <span class="den"><span class="frac"><span class="num">4</span><span class="den">5</span></span></span>
+                                </span>
+                                <span class="op">=</span>
+                                <span class="frac"><span class="num">3</span><span class="den">1</span></span>
+                                <span class="op">&middot;</span>
+                                <span class="frac"><span class="num">5</span><span class="den">4</span></span>
+                                <span class="op">=</span>
+                                <span class="mixed accent">3<span class="frac"><span class="num">3</span><span class="den">4</span></span></span>
+                            </div>
+                        </div>
+                        <div class="card warn fragment">
+                            <div class="card-label">Častá chyba — poloha hlavní čáry!</div>
+                            <p>Na tom, <strong class="accent-alt">která čára je hlavní</strong>, zásadně záleží:</p>
+                            <div class="math-row">
+                                <span class="frac cplx main-alt">
+                                    <span class="num"><span class="frac"><span class="num">12</span><span class="den">3</span></span></span>
+                                    <span class="den">2</span>
+                                </span>
+                                <span class="op">=</span>
+                                <span class="frac"><span class="num">4</span><span class="den">2</span></span>
+                                <span class="op">=</span>
+                                <span class="accent-alt">2</span>
+                            </div>
+                            <div class="math-row">
+                                <span class="frac cplx main-alt">
+                                    <span class="num">12</span>
+                                    <span class="den"><span class="frac"><span class="num">3</span><span class="den">2</span></span></span>
+                                </span>
+                                <span class="op">=</span>
+                                <span>12</span>
+                                <span class="op">&middot;</span>
+                                <span class="frac"><span class="num">2</span><span class="den">3</span></span>
+                                <span class="op">=</span>
+                                <span class="accent-alt">8</span>
+                            </div>
+                            <p class="note">Vždy ji piš delší, přesně na úroveň znaménka <strong>=</strong>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. PROCVIČOVÁNÍ 1: ZÁKLADNÍ ÚPRAVY -->
+                <section>
+                    <h2>Zkus sám: <span class="accent">úpravy</span></h2>
+                    <p class="subtitle">Uprav složený zlomek na základní tvar (případně smíšené číslo)</p>
+                    <div class="practice-grid">
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">1.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num"><span class="frac"><span class="num">2</span><span class="den">3</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num">4</span><span class="den">9</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span class="frac"><span class="num">3</span><span class="den">2</span></span>
+                                <span class="op">=</span>
+                                <span class="mixed">1<span class="frac"><span class="num">1</span><span class="den">2</span></span></span>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">2.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num"><span class="frac"><span class="num">5</span><span class="den">6</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num">10</span><span class="den">9</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">3.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num"><span class="frac"><span class="num">7</span><span class="den">8</span></span></span>
+                                        <span class="den">14</span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span class="frac"><span class="num">1</span><span class="den">16</span></span>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">4.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num">6</span>
+                                        <span class="den"><span class="frac"><span class="num">3</span><span class="den">5</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span>10</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. SLOŽITĚJŠÍ SLOŽENÉ ZLOMKY S VÝPOČTY -->
+                <section>
+                    <h2>Složitější zlomky <span class="accent">s výpočty</span></h2>
+                    <div class="lesson">
+                        <div>
+                            <p>Co když jsou v čitateli nebo ve jmenovateli <strong class="accent">početní operace</strong> (+, &minus;, &middot;, :)?</p>
+                            <div class="card">
+                                <div class="card-label">Postup ve 3 krocích</div>
+                                <ol class="plan">
+                                    <li>Zvlášť vypočítej celý <strong>čitatel</strong> do jednoho zlomku.</li>
+                                    <li>Zvlášť vypočítej celý <strong>jmenovatel</strong> do jednoho zlomku.</li>
+                                    <li>Odstraň <strong>hlavní zlomkovou čáru</strong> (přepiš na dělení, zkrať, vynásob).</li>
+                                </ol>
+                            </div>
+                            <div class="card warn fragment">
+                                <div class="card-label">Pozor na předčasné krácení!</div>
+                                <p>Dokud je nahoře nebo dole <strong class="accent-alt">+</strong> nebo <strong class="accent-alt">&minus;</strong>, zlomky přes hlavní čáru nekrátíš. Nejdřív je sečti nebo odečti!</p>
+                            </div>
+                        </div>
+                        <video data-autoplay controls preload="metadata">
+                            <source src="media/slozene_zlomky_cast_3.mp4" type="video/mp4">
+                            Váš prohlížeč nepodporuje přehrávání videa.
+                        </video>
+                    </div>
+                </section>
+
+                <!-- 8. UKÁZKA 2: SČÍTÁNÍ A NÁSOBENÍ -->
+                <section>
+                    <h2>Ukázka 2: <span class="accent">Výpočty</span> v čitateli i jmenovateli</h2>
+                    <p class="subtitle">Zvlášť čitatel, zvlášť jmenovatel, pak hlavní čára</p>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-desc">Vypočítej čitatel (společný jmenovatel 4) a jmenovatel (zkrať 2 a 6).</p>
+                                <div class="math-row left">
+                                    <span class="frac cplx main-accent">
+                                        <span class="num">
+                                            <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                                            <span class="op">+</span>
+                                            <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                        </span>
+                                        <span class="den">
+                                            <span class="frac"><span class="num">2</span><span class="den">3</span></span>
+                                            <span class="op">&middot;</span>
+                                            <span class="frac"><span class="num">5</span><span class="den">6</span></span>
+                                        </span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac cplx main-accent">
+                                        <span class="num">
+                                            <span class="frac"><span class="num">2</span><span class="den">4</span></span>
+                                            <span class="op">+</span>
+                                            <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                        </span>
+                                        <span class="den">
+                                            <span class="frac"><span class="num"><span class="cancel-wrap"><span class="strike">2</span><span class="reduced">1</span></span></span><span class="den">3</span></span>
+                                            <span class="op">&middot;</span>
+                                            <span class="frac"><span class="num">5</span><span class="den"><span class="cancel-wrap"><span class="strike">6</span><span class="reduced">3</span></span></span></span>
+                                        </span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac cplx main-accent">
+                                        <span class="num"><span class="frac"><span class="num accent">5</span><span class="den accent">4</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num accent-alt">5</span><span class="den accent-alt">9</span></span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-desc">Přepiš na dělení, otoč druhý zlomek a zkrať pětky.</p>
+                                <div class="math-row left large">
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">5</span><span class="den">4</span></span>
+                                    <span class="op">:</span>
+                                    <span class="frac"><span class="num">5</span><span class="den">9</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num"><span class="cancel-wrap"><span class="strike">5</span><span class="reduced">1</span></span></span><span class="den">4</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num">9</span><span class="den"><span class="cancel-wrap"><span class="strike">5</span><span class="reduced">1</span></span></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">3</span>
+                            <div class="step-body">
+                                <p class="step-desc">Vynásob a zapiš výsledek v základním tvaru.</p>
+                                <div class="math-row left large">
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num accent">9</span><span class="den accent">4</span></span>
+                                    <span class="op">=</span>
+                                    <span class="mixed accent">2<span class="frac"><span class="num">1</span><span class="den">4</span></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. UKÁZKA 3: SMÍŠENÁ ČÍSLA A ODČÍTÁNÍ -->
+                <section>
+                    <h2>Ukázka 3: <span class="accent">Smíšená čísla</span> a odčítání</h2>
+                    <p class="subtitle">Smíšené číslo i celé číslo převeď na obyčejný zlomek</p>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-desc">Převeď 1&nbsp;1/3 = 4/3 = 8/6 a 2 = 8/4, potom odečti čitatel i jmenovatel.</p>
+                                <div class="math-row left">
+                                    <span class="frac cplx main-accent">
+                                        <span class="num">
+                                            <span class="mixed">1<span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
+                                            <span class="op">&minus;</span>
+                                            <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                                        </span>
+                                        <span class="den">
+                                            <span>2</span>
+                                            <span class="op">&minus;</span>
+                                            <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                        </span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac cplx main-accent">
+                                        <span class="num">
+                                            <span class="frac"><span class="num">8</span><span class="den">6</span></span>
+                                            <span class="op">&minus;</span>
+                                            <span class="frac"><span class="num">3</span><span class="den">6</span></span>
+                                        </span>
+                                        <span class="den">
+                                            <span class="frac"><span class="num">8</span><span class="den">4</span></span>
+                                            <span class="op">&minus;</span>
+                                            <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                        </span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac cplx main-accent">
+                                        <span class="num"><span class="frac"><span class="num accent">5</span><span class="den accent">6</span></span></span>
+                                        <span class="den"><span class="frac"><span class="num accent-alt">5</span><span class="den accent-alt">4</span></span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-desc">Odstraň hlavní zlomkovou čáru a vynásob převráceným zlomkem.</p>
+                                <div class="math-row left large">
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">5</span><span class="den">6</span></span>
+                                    <span class="op">:</span>
+                                    <span class="frac"><span class="num">5</span><span class="den">4</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">5</span><span class="den">6</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num accent-alt">4</span><span class="den accent-alt">5</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">3</span>
+                            <div class="step-body">
+                                <p class="step-desc">Zkrať do kříže (5 s 5; 4 se 6) a vynásob.</p>
+                                <div class="math-row left large">
+                                    <span class="op">=</span>
+                                    <span class="frac">
+                                        <span class="num"><span class="cancel-wrap"><span class="strike">5</span><span class="reduced">1</span></span></span>
+                                        <span class="den"><span class="cancel-wrap"><span class="strike alt">6</span><span class="reduced alt">3</span></span></span>
+                                    </span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac">
+                                        <span class="num"><span class="cancel-wrap"><span class="strike alt">4</span><span class="reduced alt">2</span></span></span>
+                                        <span class="den"><span class="cancel-wrap"><span class="strike">5</span><span class="reduced">1</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num accent">2</span><span class="den accent">3</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. PROCVIČOVÁNÍ 2: SLOŽITĚJŠÍ PŘÍKLADY -->
+                <section>
+                    <h2>Zkus sám: <span class="accent">složitější příklady</span></h2>
+                    <p class="subtitle">Nejdřív uprav čitatel a jmenovatel zvlášť, potom děl</p>
+                    <div class="practice-grid">
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">1.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num">
+                                            <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                                            <span class="op">+</span>
+                                            <span class="frac"><span class="num">1</span><span class="den">3</span></span>
+                                        </span>
+                                        <span class="den"><span class="frac"><span class="num">5</span><span class="den">6</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span>1</span>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">2.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num">
+                                            <span>1</span>
+                                            <span class="op">&minus;</span>
+                                            <span class="frac"><span class="num">1</span><span class="den">4</span></span>
+                                        </span>
+                                        <span class="den"><span class="frac"><span class="num">3</span><span class="den">8</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span>2</span>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">3.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num">
+                                            <span class="frac"><span class="num">2</span><span class="den">3</span></span>
+                                            <span class="op">+</span>
+                                            <span class="frac"><span class="num">1</span><span class="den">6</span></span>
+                                        </span>
+                                        <span class="den">
+                                            <span class="frac"><span class="num">1</span><span class="den">2</span></span>
+                                            <span class="op">&minus;</span>
+                                            <span class="frac"><span class="num">1</span><span class="den">4</span></span>
+                                        </span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span class="frac"><span class="num">10</span><span class="den">3</span></span>
+                                <span class="op">=</span>
+                                <span class="mixed">3<span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
+                            </div>
+                        </div>
+                        <div class="practice-item">
+                            <div class="practice-left">
+                                <span class="practice-idx">4.</span>
+                                <div class="math-row">
+                                    <span class="frac cplx">
+                                        <span class="num">
+                                            <span class="mixed">1<span class="frac"><span class="num">1</span><span class="den">2</span></span></span>
+                                            <span class="op">&minus;</span>
+                                            <span class="frac"><span class="num">2</span><span class="den">3</span></span>
+                                        </span>
+                                        <span class="den">
+                                            <span class="frac"><span class="num">5</span><span class="den">6</span></span>
+                                            <span class="op">&middot;</span>
+                                            <span class="frac"><span class="num">3</span><span class="den">5</span></span>
+                                        </span>
+                                    </span>
+                                    <span class="op">=</span>
+                                </div>
+                            </div>
+                            <div class="practice-ans fragment">
+                                <span class="frac"><span class="num">5</span><span class="den">3</span></span>
+                                <span class="op">=</span>
+                                <span class="mixed">1<span class="frac"><span class="num">2</span><span class="den">3</span></span></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. SHRNUTÍ -->
+                <section>
+                    <h2>Shrnutí <span class="accent">složených zlomků</span></h2>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>1. Uprav čitatel a jmenovatel</h3>
+                            <p>Pokud jsou nahoře nebo dole výpočty (+, &minus;, &middot;, :), nejprve každou část zvlášť uprav na jeden zlomek.</p>
+                        </div>
+                        <div class="summary-card alt">
+                            <h3>2. Hlavní čára = dělení</h3>
+                            <p>Delší čáru nahraď dvojtečkou a vynásob převráceným zlomkem — nebo použij pravidlo vnějších a vnitřních činitelů.</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>3. Kráť a zkontroluj</h3>
+                            <p>Před násobením zkrať do kříže, celé číslo piš jako zlomek s jedničkou a výsledek dej do základního tvaru.</p>
+                        </div>
+                    </div>
+                    <div class="card golden-rule">
+                        <div class="card-label">Zlaté pravidlo</div>
+                        <p><strong>Hlavní zlomková čára je vždy delší a na úrovni znaménka =.</strong> Nejdřív ukliď nahoře i dole, teprve potom děl.</p>
+                    </div>
+                </section>
+
+                <!-- 12. ZÁVĚR -->
+                <section>
+                    <h2>Závěr: <span class="accent">zvládneš to!</span></h2>
+                    <p class="subtitle">Krok za krokem se ze složeného zlomku stane obyčejné dělení</p>
+                    <video data-autoplay controls preload="metadata">
+                        <source src="media/slozene_zlomky_cast_4.mp4" type="video/mp4">
+                        Váš prohlížeč nepodporuje přehrávání videa.
+                    </video>
+                </section>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            for (const video of document.querySelectorAll('video[data-autoplay]')) {
+                video.removeAttribute('data-autoplay');
+            }
+        }
+
+        Reveal.initialize({
+            width: 1600,
+            height: 900,
+            controls: true,
+            progress: true,
+            hash: true,
+            center: false,
+            transition: prefersReducedMotion ? 'none' : 'slide',
+            navigationMode: 'default'
+        });
+    </script>
+</body>
+</html>
