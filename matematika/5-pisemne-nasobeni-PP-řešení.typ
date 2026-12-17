@@ -63,14 +63,14 @@
   [#text(size: 2em)[· #b]],
   [#v(0.2cm)],
   [#v(0.2cm)],
-  [#text(fill: red, size: 1.2em)[#p1]],
+  [#text(fill: red, size: 1.5em)[#p1]],
   [#v(0.2cm)],
-  [#text(fill: red, size: 1.2em)[#p2]],
+  [#text(fill: red, size: 1.5em)[#p2]],
   [#v(0.2cm)],
-  [#text(fill: red, size: 1.2em)[#p3]],
+  [#text(fill: red, size: 1.5em)[#p3]],
   [#v(0.2cm)],
   [#v(0.2cm)],
-  [#text(fill: red, size: 1.2em)[#vysledek]],
+  [#text(fill: red, size: 1.5em)[#vysledek]],
 ))
 
 #grid(

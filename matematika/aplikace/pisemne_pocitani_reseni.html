@@ -128,8 +128,8 @@
                 </div>
 
                 <div class="w-full sm:w-auto flex-1 min-w-[150px]">
-                    <label for="number-1" class="block text-sm font-semibold text-gray-700 mb-1">První číslo (0–999 999)</label>
-                    <input id="number-1" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" autocomplete="off" placeholder="např. 347" required
+                    <label for="number-1" class="block text-sm font-semibold text-gray-700 mb-1">První číslo (0–9 999 999)</label>
+                    <input id="number-1" type="text" inputmode="numeric" pattern="[0-9]{1,7}" maxlength="7" autocomplete="off" placeholder="např. 347" required
                         class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-lg font-medium">
                 </div>
 
@@ -162,9 +162,9 @@
         const solutionTitle = document.getElementById('solution-title');
         const carryNote = document.getElementById('carry-note');
 
-        function parseNumber(value) {
+        function parseNumber(value, maxDigits = 6) {
             const trimmed = value.trim();
-            if (!/^\d{1,6}$/.test(trimmed)) return null;
+            if (!new RegExp(`^\\d{1,${maxDigits}}$`).test(trimmed)) return null;
             return Number(trimmed);
         }
 
@@ -331,10 +331,10 @@
 
         form.addEventListener('submit', event => {
             event.preventDefault();
-            const first = parseNumber(document.getElementById('number-1').value);
+            const first = parseNumber(document.getElementById('number-1').value, 7);
             const second = parseNumber(document.getElementById('number-2').value);
             if (first === null || second === null) {
-                errorMessage.textContent = 'Zadejte obě celá nezáporná čísla, každé nejvýše se šesti ciframi.';
+                errorMessage.textContent = 'První číslo zadejte nejvýše se sedmi ciframi a druhé číslo nejvýše se šesti ciframi.';
                 errorMessage.classList.remove('hidden');
                 workspaceContainer.replaceChildren();
                 solutionTitle.classList.add('hidden');

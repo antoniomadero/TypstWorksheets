@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slovní úlohy se zlomky — návody a průvodce (7. ročník)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <section>
+
+                <!-- 1. ÚVOD -->
+                <section>
+                    <h1>Slovní úlohy se <span class="accent">zlomky</span></h1>
+                    <p class="subtitle">Návody a průvodce řešením krok za krokem &middot; 7. ročník</p>
+                    <video data-autoplay controls preload="metadata">
+                        <source src="media/slovni_ulohy_uvod.mp4" type="video/mp4">
+                        Váš prohlížeč nepodporuje přehrávání videa.
+                    </video>
+                </section>
+
+                <!-- 2. PĚT KROKŮ K ŘEŠENÍ -->
+                <section>
+                    <h2>Průvodce řešením: <span class="accent">5 kroků</span></h2>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-title">Přečti zadání a urči celek</p>
+                                <p class="step-desc">Zjisti, co představuje celek (1) a na co přesně se úloha ptá.</p>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-title">Udělej zápis a páskový náčrt</p>
+                                <p class="step-desc">Jednoduchý obrázek hned ukáže, jestli hledáš část, zbytek, nebo celý celek.</p>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">3</span>
+                            <div class="step-body">
+                                <p class="step-title">Vyber správnou operaci</p>
+                                <p class="step-desc">Sledují tě klíčová slova a to, zda má zlomek jednotku, nebo je to „část z něčeho“.</p>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">4</span>
+                            <div class="step-body">
+                                <p class="step-title">Vypočítej a zkrať</p>
+                                <p class="step-desc">Krať už během výpočtu, výsledek zapiš v základním tvaru (příp. jako smíšené číslo).</p>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num alt">5</span>
+                            <div class="step-body">
+                                <p class="step-title">Zkontroluj smysl a napiš odpověď</p>
+                                <p class="step-desc">Může být část větší než celek? Odpověz celou větou a nezapomeň na jednotky.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. KLÍČOVÁ SLOVA -->
+                <section>
+                    <h2>Slovník zadání: <span class="accent">jakou operaci zvolit?</span></h2>
+                    <div class="keyword-grid">
+                        <div class="keyword-card">
+                            <div class="keyword-head">
+                                <h3>Sčítání</h3>
+                                <span class="op-badge">+</span>
+                            </div>
+                            <ul class="keyword-list">
+                                <li>„dohromady“, „celkem“</li>
+                                <li>„přidal“, „přibylo“</li>
+                                <li>„o <span class="frac inline"><span class="num">1</span><span class="den">4</span></span> m více“ (zlomek s jednotkou)</li>
+                            </ul>
+                        </div>
+                        <div class="keyword-card alt">
+                            <div class="keyword-head">
+                                <h3>Odčítání</h3>
+                                <span class="op-badge">&minus;</span>
+                            </div>
+                            <ul class="keyword-list">
+                                <li>„zbylo“, „ubylo“, „zbytek“</li>
+                                <li>„o kolik více / méně“</li>
+                                <li>zbytek celku: <strong>1 &minus; použitá část</strong></li>
+                            </ul>
+                        </div>
+                        <div class="keyword-card">
+                            <div class="keyword-head">
+                                <h3>Násobení</h3>
+                                <span class="op-badge">&middot;</span>
+                            </div>
+                            <ul class="keyword-list">
+                                <li>„<span class="frac inline"><span class="num">2</span><span class="den">3</span></span> <strong>z</strong> celku“ nebo „<strong>ze</strong> zbytku“</li>
+                                <li>„krát více“, „několikrát po sobě“</li>
+                                <li>hledáš <strong>část</strong> ze známého celku</li>
+                            </ul>
+                        </div>
+                        <div class="keyword-card alt">
+                            <div class="keyword-head">
+                                <h3>Dělení</h3>
+                                <span class="op-badge">:</span>
+                            </div>
+                            <ul class="keyword-list">
+                                <li>„rozdělil po <span class="frac inline"><span class="num">1</span><span class="den">4</span></span> kg“</li>
+                                <li>„kolik sáčků / kusů / dílů“</li>
+                                <li>hledáš <strong>celek</strong> ze známé části</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. TYP 1: ČÁST Z CELKU -->
+                <section>
+                    <h2>Typ 1: <span class="accent">Část z celku</span></h2>
+                    <div class="lesson">
+                        <div>
+                            <p>Znáš celý objem, délku nebo počet a chceš vypočítat jeho <strong class="accent">část</strong>.</p>
+                            <div class="card">
+                                <div class="card-label">Návod</div>
+                                <p>Část z daného čísla vypočítáš <strong class="accent">násobením</strong> (zlomek &middot; celek).</p>
+                                <div class="math-row left">
+                                    <span class="frac"><span class="num">3</span><span class="den">5</span></span>
+                                    <span>ze 40 km</span>
+                                    <span class="arrow-op">&rarr;</span>
+                                    <span class="frac"><span class="num">3</span><span class="den"><span class="cancel-wrap"><span class="strike">5</span><span class="reduced">1</span></span></span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="cancel-wrap"><span class="strike">40</span><span class="reduced">8</span></span>
+                                    <span class="op">=</span>
+                                    <span class="accent">24 km</span>
+                                </div>
+                            </div>
+                            <div class="card fragment">
+                                <div class="card-label">Nebo úsudkem přes 1 díl</div>
+                                <p>1 díl (<span class="frac inline"><span class="num">1</span><span class="den">5</span></span>): 40 : 5 = 8 km &rarr; 3 díly: 3 &middot; 8 = <strong class="accent">24 km</strong>.</p>
+                            </div>
+                        </div>
+                        <svg class="cross-diagram" viewBox="0 0 600 320" role="img" aria-label="Páskový diagram: celek 40 km rozdělený na 5 pětin po 8 km, zvýrazněny 3 pětiny jako 24 km">
+                            <text x="300" y="34" text-anchor="middle" fill="#18324b" font-size="22" font-weight="700">Celek = 40 km (5 stejných dílů)</text>
+                            <line x1="40" y1="52" x2="560" y2="52" stroke="#52677c" stroke-width="2.5"/>
+                            <line x1="40" y1="44" x2="40" y2="60" stroke="#52677c" stroke-width="2.5"/>
+                            <line x1="560" y1="44" x2="560" y2="60" stroke="#52677c" stroke-width="2.5"/>
+
+                            <rect x="40" y="80" width="104" height="90" fill="#087e8b" fill-opacity="0.18" stroke="#087e8b" stroke-width="3"/>
+                            <rect x="144" y="80" width="104" height="90" fill="#087e8b" fill-opacity="0.18" stroke="#087e8b" stroke-width="3"/>
+                            <rect x="248" y="80" width="104" height="90" fill="#087e8b" fill-opacity="0.18" stroke="#087e8b" stroke-width="3"/>
+                            <rect x="352" y="80" width="104" height="90" fill="#f5f8fc" stroke="#52677c" stroke-width="2.5"/>
+                            <rect x="456" y="80" width="104" height="90" fill="#f5f8fc" stroke="#52677c" stroke-width="2.5"/>
+
+                            <text x="92" y="132" text-anchor="middle" fill="#087e8b" font-size="21" font-weight="700">8 km</text>
+                            <text x="196" y="132" text-anchor="middle" fill="#087e8b" font-size="21" font-weight="700">8 km</text>
+                            <text x="300" y="132" text-anchor="middle" fill="#087e8b" font-size="21" font-weight="700">8 km</text>
+                            <text x="404" y="132" text-anchor="middle" fill="#52677c" font-size="21" font-weight="600">8 km</text>
+                            <text x="508" y="132" text-anchor="middle" fill="#52677c" font-size="21" font-weight="600">8 km</text>
+
+                            <line x1="40" y1="196" x2="352" y2="196" stroke="#087e8b" stroke-width="3.5"/>
+                            <line x1="40" y1="186" x2="40" y2="206" stroke="#087e8b" stroke-width="3.5"/>
+                            <line x1="352" y1="186" x2="352" y2="206" stroke="#087e8b" stroke-width="3.5"/>
+                            <text x="196" y="238" text-anchor="middle" fill="#087e8b" font-size="24" font-weight="700">3/5 z celku = 24 km</text>
+
+                            <text x="456" y="238" text-anchor="middle" fill="#52677c" font-size="20">zbývá 2/5 (16 km)</text>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- 5. TYP 2: ZBYTEK CELKU -->
+                <section>
+                    <h2>Typ 2: <span class="accent">Zbytek celku</span> (celek = 1)</h2>
+                    <div class="lesson">
+                        <div>
+                            <p>Když neznáš velikost celku v jednotkách, celý celek má vždy hodnotu <strong class="accent">1</strong>.</p>
+                            <div class="card">
+                                <div class="card-label">Návod</div>
+                                <p>1. Sečti použité části (převeď na společného jmenovatele).</p>
+                                <p>2. Odečti součet od jedničky (<strong class="accent">1 = <span class="frac inline"><span class="num">n</span><span class="den">n</span></span></strong>).</p>
+                            </div>
+                            <div class="card fragment">
+                                <div class="card-label">Příklad: <span class="frac inline"><span class="num">1</span><span class="den">3</span></span> a <span class="frac inline"><span class="num">1</span><span class="den">4</span></span> celku</div>
+                                <div class="math-row left">
+                                    <span class="frac"><span class="num">1</span><span class="den">3</span></span>
+                                    <span class="op">+</span>
+                                    <span class="frac"><span class="num">1</span><span class="den">4</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">4 + 3</span><span class="den">12</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">7</span><span class="den">12</span></span>
+                                </div>
+                                <div class="math-row left">
+                                    <span>1</span>
+                                    <span class="op">&minus;</span>
+                                    <span class="frac"><span class="num">7</span><span class="den">12</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">12</span><span class="den">12</span></span>
+                                    <span class="op">&minus;</span>
+                                    <span class="frac"><span class="num">7</span><span class="den">12</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num accent-alt">5</span><span class="den accent-alt">12</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <svg class="cross-diagram" viewBox="0 0 600 320" role="img" aria-label="Páskový diagram celku rozděleného na 12 dvanáctin: 4/12 tvoří jedna třetina, 3/12 tvoří jedna čtvrtina a 5/12 je zbytek">
+                            <text x="300" y="34" text-anchor="middle" fill="#18324b" font-size="22" font-weight="700">Celek = 1 = 12/12</text>
+
+                            <!-- 4/12 = 1/3 -->
+                            <rect x="30" y="80" width="180" height="88" fill="#087e8b" fill-opacity="0.22" stroke="#087e8b" stroke-width="3"/>
+                            <text x="120" y="118" text-anchor="middle" fill="#087e8b" font-size="22" font-weight="700">1/3</text>
+                            <text x="120" y="146" text-anchor="middle" fill="#52677c" font-size="18">(4/12)</text>
+
+                            <!-- 3/12 = 1/4 -->
+                            <rect x="210" y="80" width="135" height="88" fill="#18324b" fill-opacity="0.14" stroke="#18324b" stroke-width="3"/>
+                            <text x="277" y="118" text-anchor="middle" fill="#18324b" font-size="22" font-weight="700">1/4</text>
+                            <text x="277" y="146" text-anchor="middle" fill="#52677c" font-size="18">(3/12)</text>
+
+                            <!-- 5/12 = zbytek -->
+                            <rect x="345" y="80" width="225" height="88" fill="#c8553d" fill-opacity="0.18" stroke="#c8553d" stroke-width="3"/>
+                            <text x="457" y="118" text-anchor="middle" fill="#c8553d" font-size="22" font-weight="700">zbytek</text>
+                            <text x="457" y="146" text-anchor="middle" fill="#c8553d" font-size="20" font-weight="700">5/12</text>
+
+                            <line x1="30" y1="196" x2="345" y2="196" stroke="#18324b" stroke-width="3"/>
+                            <line x1="30" y1="188" x2="30" y2="204" stroke="#18324b" stroke-width="3"/>
+                            <line x1="345" y1="188" x2="345" y2="204" stroke="#18324b" stroke-width="3"/>
+                            <text x="187" y="232" text-anchor="middle" fill="#18324b" font-size="20" font-weight="700">použito: 7/12</text>
+
+                            <line x1="345" y1="196" x2="570" y2="196" stroke="#c8553d" stroke-width="3"/>
+                            <line x1="570" y1="188" x2="570" y2="204" stroke="#c8553d" stroke-width="3"/>
+                            <text x="457" y="232" text-anchor="middle" fill="#c8553d" font-size="20" font-weight="700">zbývá: 5/12</text>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- 6. TYP 3: HLEDÁNÍ CELKU Z ČÁSTI -->
+                <section>
+                    <h2>Typ 3: <span class="accent">Hledání celku</span> z části</h2>
+                    <div class="lesson">
+                        <div>
+                            <p>Znáš velikost jedné části (např. <strong class="accent-alt"><span class="frac inline"><span class="num">3</span><span class="den">4</span></span> cesty je 18 km</strong>) a hledáš celý celek.</p>
+                            <div class="card">
+                                <div class="card-label">Návod A: Přes jeden díl (úsudkem)</div>
+                                <p>1 díl (<span class="frac inline"><span class="num">1</span><span class="den">4</span></span>): 18 : 3 = <strong>6 km</strong></p>
+                                <p>Celek (<span class="frac inline"><span class="num">4</span><span class="den">4</span></span>): 4 &middot; 6 = <strong class="accent">24 km</strong></p>
+                            </div>
+                            <div class="card fragment">
+                                <div class="card-label">Návod B: Dělením zlomkem</div>
+                                <div class="math-row left">
+                                    <span>18</span>
+                                    <span class="op">:</span>
+                                    <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                    <span class="op">=</span>
+                                    <span class="cancel-wrap"><span class="strike">18</span><span class="reduced">6</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num">4</span><span class="den"><span class="cancel-wrap"><span class="strike">3</span><span class="reduced">1</span></span></span></span>
+                                    <span class="op">=</span>
+                                    <span class="accent">24 km</span>
+                                </div>
+                            </div>
+                        </div>
+                        <svg class="cross-diagram" viewBox="0 0 600 320" role="img" aria-label="Páskový diagram pro hledání celku: 3 čtvrtiny jsou 18 km, jeden díl je 6 km, celý celek 4 čtvrtiny je 24 km">
+                            <text x="235" y="36" text-anchor="middle" fill="#c8553d" font-size="22" font-weight="700">známá část: 3/4 = 18 km</text>
+                            <line x1="40" y1="54" x2="430" y2="54" stroke="#c8553d" stroke-width="3.5"/>
+                            <line x1="40" y1="45" x2="40" y2="63" stroke="#c8553d" stroke-width="3.5"/>
+                            <line x1="430" y1="45" x2="430" y2="63" stroke="#c8553d" stroke-width="3.5"/>
+
+                            <rect x="40" y="82" width="130" height="88" fill="#c8553d" fill-opacity="0.18" stroke="#c8553d" stroke-width="3"/>
+                            <rect x="170" y="82" width="130" height="88" fill="#c8553d" fill-opacity="0.18" stroke="#c8553d" stroke-width="3"/>
+                            <rect x="300" y="82" width="130" height="88" fill="#c8553d" fill-opacity="0.18" stroke="#c8553d" stroke-width="3"/>
+                            <rect x="430" y="82" width="130" height="88" fill="#eaf6f7" stroke="#087e8b" stroke-width="3" stroke-dasharray="8 6"/>
+
+                            <text x="105" y="133" text-anchor="middle" fill="#18324b" font-size="22" font-weight="700">6 km</text>
+                            <text x="235" y="133" text-anchor="middle" fill="#18324b" font-size="22" font-weight="700">6 km</text>
+                            <text x="365" y="133" text-anchor="middle" fill="#18324b" font-size="22" font-weight="700">6 km</text>
+                            <text x="495" y="133" text-anchor="middle" fill="#087e8b" font-size="22" font-weight="700">6 km</text>
+
+                            <line x1="40" y1="198" x2="560" y2="198" stroke="#087e8b" stroke-width="3.5"/>
+                            <line x1="40" y1="188" x2="40" y2="208" stroke="#087e8b" stroke-width="3.5"/>
+                            <line x1="560" y1="188" x2="560" y2="208" stroke="#087e8b" stroke-width="3.5"/>
+                            <text x="300" y="242" text-anchor="middle" fill="#087e8b" font-size="24" font-weight="700">Hledaný celek = 4 &middot; 6 = 24 km</text>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- 7. TYP 4: DĚLENÍ NA DÁVKY & ČÁST ZE ZBYTKU -->
+                <section>
+                    <h2>Typ 4: <span class="accent">Rozdělování</span> a <span class="accent-alt">část ze zbytku</span></h2>
+                    <div class="two-col">
+                        <div class="card">
+                            <div class="card-label">Rozdělování po stejných dávkách</div>
+                            <p>Ptá se, <strong>kolik kusů / sklenic / sáčků</strong> naplníš z celkového množství.</p>
+                            <p><em>Příklad:</em> <span class="mixed">3<span class="frac inline"><span class="num">1</span><span class="den">2</span></span></span> l džusu rozléváš po <span class="frac inline"><span class="num">1</span><span class="den">4</span></span> l.</p>
+                            <div class="math-row left">
+                                <span class="mixed">3<span class="frac"><span class="num">1</span><span class="den">2</span></span></span>
+                                <span class="op">:</span>
+                                <span class="frac"><span class="num">1</span><span class="den">4</span></span>
+                                <span class="op">=</span>
+                                <span class="frac"><span class="num">7</span><span class="den"><span class="cancel-wrap"><span class="strike">2</span><span class="reduced">1</span></span></span></span>
+                                <span class="op">&middot;</span>
+                                <span class="frac"><span class="num"><span class="cancel-wrap"><span class="strike">4</span><span class="reduced">2</span></span></span><span class="den">1</span></span>
+                                <span class="op">=</span>
+                                <span class="accent">14 sklenic</span>
+                            </div>
+                        </div>
+                        <div class="card warn fragment">
+                            <div class="card-label">Část ze zbytku (dvoukroková úloha)</div>
+                            <p>Když text říká „<strong class="accent-alt">ze zbytku</strong>“, nebereš zlomek z původního celku!</p>
+                            <p><strong>Postup:</strong></p>
+                            <p>1. Nejdřív vypočítej, kolik je <strong>zbytek</strong>.</p>
+                            <p>2. Teprve z tohoto zbytku vypočítej další část (<strong class="accent">násobením</strong>).</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. ČASTÉ CHYBY -->
+                <section>
+                    <h2>Na co si dát <span class="accent-alt">pozor?</span></h2>
+                    <div class="compare-box">
+                        <div class="card warn">
+                            <div class="card-label">Past 1: Zlomek s jednotkou vs. bez jednotky</div>
+                            <p>„O <span class="frac inline"><span class="num">1</span><span class="den">4</span></span> <strong>kg</strong> méně“ &rarr; <strong class="accent">odčítáš</strong>. &nbsp;|&nbsp; „O <span class="frac inline"><span class="num">1</span><span class="den">4</span></span> <strong>z celku</strong> méně“ &rarr; nejprve <strong class="accent-alt">vynásobíš</strong>.</p>
+                        </div>
+                        <div class="card warn fragment">
+                            <div class="card-label">Past 2: Záměna násobení a dělení</div>
+                            <p>Hledáš <strong class="accent">část</strong> (výsledek má být menší než celek) &rarr; <strong>násob</strong> vlastním zlomkem.<br>Hledáš <strong class="accent-alt">celek</strong> (výsledek má být větší než část) &rarr; <strong>děl</strong> zlomkem.</p>
+                        </div>
+                        <div class="card fragment">
+                            <div class="card-label">Rychlá kontrola odhadem</div>
+                            <p>Vždy si výsledek porovnej se zadáním: může mít nádrž menší objem než voda, která je v ní? Pokud ne, zkontroluj operaci!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. UKÁZKA ŘEŠENÍ 1: ČÁST ZE ZBYTKU -->
+                <section>
+                    <h2>Ukázka řešení <span class="accent">1</span></h2>
+                    <div class="card problem">
+                        <p><strong>Zadání:</strong> Turista má ujít <strong>36 km</strong>. První den ušel <span class="frac inline"><span class="num">1</span><span class="den">3</span></span> trasy, druhý den <span class="frac inline"><span class="num">3</span><span class="den">4</span></span> <strong class="accent-alt">zbytku</strong>. Kolik kilometrů mu ještě zbývá?</p>
+                    </div>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-desc">První den ušel <span class="frac inline"><span class="num">1</span><span class="den">3</span></span> z 36 km:</p>
+                                <div class="math-row left">
+                                    <span class="frac"><span class="num">1</span><span class="den"><span class="cancel-wrap"><span class="strike">3</span><span class="reduced">1</span></span></span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="cancel-wrap"><span class="strike">36</span><span class="reduced">12</span></span>
+                                    <span class="op">=</span>
+                                    <span>12 km</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-desc">Zbytek po prvním dni:</p>
+                                <div class="math-row left">
+                                    <span>36 &minus; 12</span>
+                                    <span class="op">=</span>
+                                    <span class="accent-alt">24 km</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">3</span>
+                            <div class="step-body">
+                                <p class="step-desc">Druhý den ušel <span class="frac inline"><span class="num">3</span><span class="den">4</span></span> <strong>ze zbytku</strong> (z 24 km):</p>
+                                <div class="math-row left">
+                                    <span class="frac"><span class="num">3</span><span class="den"><span class="cancel-wrap"><span class="strike">4</span><span class="reduced">1</span></span></span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="cancel-wrap"><span class="strike">24</span><span class="reduced">6</span></span>
+                                    <span class="op">=</span>
+                                    <span>18 km</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num alt">4</span>
+                            <div class="step-body">
+                                <p class="step-desc">Zbývající vzdálenost a odpověď:</p>
+                                <div class="math-row left">
+                                    <span>24 &minus; 18</span>
+                                    <span class="op">=</span>
+                                    <span class="accent">6 km</span>
+                                    <span class="arrow-op">&rarr;</span>
+                                    <span class="answer-text">Turistovi zbývá ujít ještě 6 km.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. UKÁZKA ŘEŠENÍ 2: HLEDÁNÍ CELKU ZE ZBYTKU -->
+                <section>
+                    <h2>Ukázka řešení <span class="accent">2</span></h2>
+                    <div class="card problem">
+                        <p><strong>Zadání:</strong> Eliška utratila <span class="frac inline"><span class="num">2</span><span class="den">5</span></span> úspor za knihu a <span class="frac inline"><span class="num">1</span><span class="den">4</span></span> úspor za sešity. Zbylo jí <strong>140 Kč</strong>. Kolik korun měla na začátku?</p>
+                    </div>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-desc">Jakou část úspor utratila celkem:</p>
+                                <div class="math-row left">
+                                    <span class="frac"><span class="num">2</span><span class="den">5</span></span>
+                                    <span class="op">+</span>
+                                    <span class="frac"><span class="num">1</span><span class="den">4</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">8</span><span class="den">20</span></span>
+                                    <span class="op">+</span>
+                                    <span class="frac"><span class="num">5</span><span class="den">20</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">13</span><span class="den">20</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-desc">Jaká část jí zbyla (celek = 1 = <span class="frac inline"><span class="num">20</span><span class="den">20</span></span>):</p>
+                                <div class="math-row left">
+                                    <span>1</span>
+                                    <span class="op">&minus;</span>
+                                    <span class="frac"><span class="num">13</span><span class="den">20</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num accent-alt">7</span><span class="den accent-alt">20</span></span>
+                                    <span class="arrow-op">&rarr;</span>
+                                    <span>tato část je 140 Kč</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">3</span>
+                            <div class="step-body">
+                                <p class="step-desc">Hledáme celek (dělíme zlomkem):</p>
+                                <div class="math-row left">
+                                    <span>140</span>
+                                    <span class="op">:</span>
+                                    <span class="frac"><span class="num">7</span><span class="den">20</span></span>
+                                    <span class="op">=</span>
+                                    <span class="cancel-wrap"><span class="strike">140</span><span class="reduced">20</span></span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac"><span class="num">20</span><span class="den"><span class="cancel-wrap"><span class="strike">7</span><span class="reduced">1</span></span></span></span>
+                                    <span class="op">=</span>
+                                    <span class="accent">400 Kč</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num alt">4</span>
+                            <div class="step-body">
+                                <p class="step-desc">Zkouška (160 + 100 + 140 = 400 Kč) a odpověď:</p>
+                                <p class="answer-text">Eliška měla na začátku 400 Kč.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. UKÁZKA ŘEŠENÍ 3: ROZDĚLOVÁNÍ SE SMÍŠENÝM ČÍSLEM -->
+                <section>
+                    <h2>Ukázka řešení <span class="accent">3</span></h2>
+                    <div class="card problem">
+                        <p><strong>Zadání:</strong> Pekař má <strong>4<span class="frac inline"><span class="num">1</span><span class="den">2</span></span> kg</strong> mouky. Na jeden koláč potřebuje <span class="frac inline"><span class="num">3</span><span class="den">4</span></span> kg mouky. Kolik celých koláčů upeče?</p>
+                    </div>
+                    <div class="steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <div class="step-body">
+                                <p class="step-desc">Rozdělujeme na stejné dávky &rarr; <strong>dělení</strong>. Smíšené číslo převedeme na zlomek:</p>
+                                <div class="math-row left large">
+                                    <span class="mixed">4<span class="frac"><span class="num">1</span><span class="den">2</span></span></span>
+                                    <span class="op">:</span>
+                                    <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">9</span><span class="den">2</span></span>
+                                    <span class="op">:</span>
+                                    <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num">2</span>
+                            <div class="step-body">
+                                <p class="step-desc">Násobíme převráceným zlomkem a zkrátíme do kříže:</p>
+                                <div class="math-row left large">
+                                    <span class="frac">
+                                        <span class="num"><span class="cancel-wrap"><span class="strike">9</span><span class="reduced">3</span></span></span>
+                                        <span class="den"><span class="cancel-wrap"><span class="strike alt">2</span><span class="reduced alt">1</span></span></span>
+                                    </span>
+                                    <span class="op">&middot;</span>
+                                    <span class="frac">
+                                        <span class="num"><span class="cancel-wrap"><span class="strike alt">4</span><span class="reduced alt">2</span></span></span>
+                                        <span class="den"><span class="cancel-wrap"><span class="strike">3</span><span class="reduced">1</span></span></span>
+                                    </span>
+                                    <span class="op">=</span>
+                                    <span class="frac"><span class="num">3 &middot; 2</span><span class="den">1 &middot; 1</span></span>
+                                    <span class="op">=</span>
+                                    <span class="accent">6</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-card fragment">
+                            <span class="step-num alt">3</span>
+                            <div class="step-body">
+                                <p class="step-desc">Odpověď:</p>
+                                <p class="answer-text">Pekař upeče 6 celých koláčů.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 12. PROCVIČOVÁNÍ -->
+                <section>
+                    <h2>Zkus <span class="accent">sám</span></h2>
+                    <p class="subtitle">Vyber typ úlohy, vypočítej a zkontroluj výsledek</p>
+                    <div class="practice-grid">
+                        <div class="practice-card">
+                            <p class="practice-text"><span class="practice-idx">1.</span> Ve třídě je 28 žáků, z toho <span class="frac inline"><span class="num">3</span><span class="den">7</span></span> jezdí do školy na kole. Kolik žáků jezdí na kole?</p>
+                            <div class="practice-footer">
+                                <span class="practice-tag">Část z celku</span>
+                                <span class="practice-ans fragment">12 žáků</span>
+                            </div>
+                        </div>
+                        <div class="practice-card">
+                            <p class="practice-text"><span class="practice-idx">2.</span> Petr přečetl <span class="frac inline"><span class="num">2</span><span class="den">9</span></span> knihy v pondělí a <span class="frac inline"><span class="num">1</span><span class="den">3</span></span> v úterý. Jaká část knihy mu zbývá?</p>
+                            <div class="practice-footer">
+                                <span class="practice-tag">Zbytek celku</span>
+                                <span class="practice-ans fragment"><span class="frac inline"><span class="num">4</span><span class="den">9</span></span> knihy</span>
+                            </div>
+                        </div>
+                        <div class="practice-card">
+                            <p class="practice-text"><span class="practice-idx">3.</span> V nádrži je 45 litrů vody, což jsou <span class="frac inline"><span class="num">3</span><span class="den">5</span></span> jejího objemu. Kolik litrů se vejde do celé nádrže?</p>
+                            <div class="practice-footer">
+                                <span class="practice-tag">Hledání celku</span>
+                                <span class="practice-ans fragment">75 litrů</span>
+                            </div>
+                        </div>
+                        <div class="practice-card">
+                            <p class="practice-text"><span class="practice-idx">4.</span> Kolik sáčků po <span class="frac inline"><span class="num">2</span><span class="den">5</span></span> kg naplníme z 2<span class="frac inline"><span class="num">4</span><span class="den">5</span></span> kg ořechů?</p>
+                            <div class="practice-footer">
+                                <span class="practice-tag">Dělení na dávky</span>
+                                <span class="practice-ans fragment">7 sáčků</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 13. SHRNUTÍ -->
+                <section>
+                    <h2>Shrnutí: <span class="accent">zlatá pravidla</span></h2>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>1. Nakresli si pásek</h3>
+                            <p>Jednoduchý náčrt rozdělený na díly hned ukáže, co je celek (1) a jakou operaci potřebuješ.</p>
+                        </div>
+                        <div class="summary-card alt">
+                            <h3>2. Hlídej „z čeho“</h3>
+                            <p>Zlomek bez jednotky násobíš (z celku nebo ze zbytku). Zlomek s jednotkou sčítáš nebo odčítáš.</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>3. Odhadni a odpověz</h3>
+                            <p>Porovnej výsledek se zadáním, zkrať zlomek do základního tvaru a napiš celou větu s jednotkou.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label">Zlaté pravidlo</div>
+                        <p>Když váháš, jestli násobit nebo dělit, zkus si nejdřív najít <strong class="accent">jeden díl (<span class="frac inline"><span class="num">1</span><span class="den">n</span></span>)</strong> &mdash; ten tě vždy navede správně.</p>
+                    </div>
+                </section>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            for (const video of document.querySelectorAll('video[data-autoplay]')) {
+                video.removeAttribute('data-autoplay');
+            }
+        }
+
+        Reveal.initialize({
+            width: 1600,
+            height: 900,
+            controls: true,
+            progress: true,
+            hash: true,
+            center: false,
+            transition: prefersReducedMotion ? 'none' : 'slide',
+            navigationMode: 'default'
+        });
+    </script>
+</body>
+</html>

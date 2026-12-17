@@ -1,0 +1,197 @@
+{
+  "eyebrow": "Matematika • 7. ročník",
+  "title": "Slovní úlohy na zlomky (+, −, ·, : a kombinace)",
+  "subtitle": "Procvič si jednotlivé operace se zlomky a v druhé polovině i jejich kombinace na deseti slovních úlohách.",
+  "footer": "Sada 10 úloh na zlomky (včetně kombinací operací)",
+  "badgePrefix": "Úloha",
+  "problems": [
+    {
+      "topic": "Sčítání zlomků",
+      "title": "Pěší túra",
+      "text": "Turisté ušli dopoledne [[2 1/3]] km a odpoledne ještě [[1 3/4]] km. Kolik kilometrů ušli za celý den?",
+      "steps": [
+        {
+          "label": "Převedení na společného jmenovatele (12):",
+          "content": "[[2 1/3 + 1 3/4 = 2 4/12 + 1 9/12]]"
+        },
+        {
+          "label": "Sečtení a úprava smíšeného čísla:",
+          "content": "[[2 4/12 + 1 9/12 = 3 13/12 = 4 1/12 km]]"
+        }
+      ],
+      "answer": "Turisté ušli za celý den [[4 1/12]] km."
+    },
+    {
+      "topic": "Odčítání zlomků",
+      "title": "Zkracování prkna",
+      "text": "Truhlář měl prkno dlouhé [[3 1/6]] m. Odřízl z něj kus dlouhý [[1 3/4]] m na poličku. Jak dlouhý kus prkna mu zbyl?",
+      "steps": [
+        {
+          "label": "Společný jmenovatel (12) a úprava zlomku:",
+          "content": "[[3 1/6 − 1 3/4 = 3 2/12 − 1 9/12 = 2 14/12 − 1 9/12]]"
+        },
+        {
+          "label": "Výpočet zbytku:",
+          "content": "[[2 14/12 − 1 9/12 = 1 5/12 m]]"
+        }
+      ],
+      "answer": "Truhláři zbyl kus prkna dlouhý [[1 5/12]] m."
+    },
+    {
+      "topic": "Násobení zlomků",
+      "title": "Natírání plotu",
+      "text": "Natěrač má natřít plot dlouhý [[18 2/3]] m. Za první hodinu natřel [[3/8]] z celé délky plotu. Kolik metrů plotu natřel za první hodinu?",
+      "steps": [
+        {
+          "label": "Převod smíšeného čísla na zlomek:",
+          "content": "[[18 2/3 = 56/3 m]]"
+        },
+        {
+          "label": "Násobení zlomků a krácení:",
+          "content": "[[3/8 · 56/3 = 56/8 = 7 m]]"
+        }
+      ],
+      "answer": "Za první hodinu natřel 7 metrů plotu."
+    },
+    {
+      "topic": "Dělení zlomků",
+      "title": "Plnění lahviček olejem",
+      "text": "V kanystru je [[4 1/2]] litru olivového oleje. Kolik lahviček o objemu [[3/10]] litru z něj můžeme naplnit?",
+      "steps": [
+        {
+          "label": "Převod smíšeného čísla na zlomek:",
+          "content": "[[4 1/2 = 9/2 l]]"
+        },
+        {
+          "label": "Dělení zlomků (násobení převráceným zlomkem):",
+          "content": "[[9/2 : 3/10 = 9/2 · 10/3 = 3 · 5 = 15]]"
+        }
+      ],
+      "answer": "Z kanystru můžeme naplnit 15 lahviček."
+    },
+    {
+      "topic": "Dělení zlomkem",
+      "title": "Rychlost cyklisty",
+      "text": "Cyklista ujel vzdálenost [[15 3/4]] km za [[3/4]] hodiny. Jakou průměrnou rychlostí jel?",
+      "steps": [
+        {
+          "label": "Převod dráhy na zlomek:",
+          "content": "[[15 3/4 = 63/4 km]]"
+        },
+        {
+          "label": "Výpočet rychlosti (dráha dělená časem):",
+          "content": "[[63/4 : 3/4 = 63/4 · 4/3 = 63/3 = 21 km/h]]"
+        }
+      ],
+      "answer": "Cyklista jel průměrnou rychlostí [[21 km/h]]."
+    },
+    {
+      "topic": "Kombinace (−, ·)",
+      "title": "Kniha na prázdniny",
+      "text": "Kniha má 240 stran. Marek přečetl první týden [[3/8]] celé knihy a druhý týden [[2/5]] **ze zbytku** stran. Kolik stran mu ještě zbývá přečíst?",
+      "steps": [
+        {
+          "label": "Počet stran přečtených první týden:",
+          "content": "[[3/8 · 240 = 3 · 30 = 90 stran]]"
+        },
+        {
+          "label": "Zbytek po prvním týdnu:",
+          "content": "[[240 − 90 = 150 stran]]"
+        },
+        {
+          "label": "Počet stran přečtených druhý týden:",
+          "content": "[[2/5 · 150 = 2 · 30 = 60 stran]]"
+        },
+        {
+          "label": "Zbývající počet stran:",
+          "content": "[[150 − 60 = 90 stran]]"
+        }
+      ],
+      "answer": "Markovi zbývá přečíst 90 stran."
+    },
+    {
+      "topic": "Kombinace (+, :)",
+      "title": "Míchání ovocného čaje",
+      "text": "Babička smíchala [[2 1/4]] kg sušených jablek a [[1 1/2]] kg sušených šípků. Celou směs pak rozdělila do sáčků po [[3/8]] kg. Kolik sáčků naplnila?",
+      "steps": [
+        {
+          "label": "Celková hmotnost směsi:",
+          "content": "[[2 1/4 + 1 1/2 = 2 1/4 + 1 2/4 = 3 3/4 kg]]"
+        },
+        {
+          "label": "Převod na zlomek:",
+          "content": "[[3 3/4 = 15/4 kg]]"
+        },
+        {
+          "label": "Dělení hmotností jednoho sáčku:",
+          "content": "[[15/4 : 3/8 = 15/4 · 8/3 = 5 · 2 = 10]]"
+        }
+      ],
+      "answer": "Babička naplnila 10 sáčků."
+    },
+    {
+      "topic": "Kombinace (+, −, ·)",
+      "title": "Rozpočet na školní akci",
+      "text": "Třída vybrala na akci 3 600 Kč. [[1/3]] částky utratila za vstupné, [[1/4]] z **původní** částky za dopravu a za zbývající peníze koupila občerstvení. Kolik korun stálo občerstvení?",
+      "steps": [
+        {
+          "label": "Část rozpočtu utracená za vstupné a dopravu:",
+          "content": "[[1/3 + 1/4 = 4/12 + 3/12 = 7/12]]"
+        },
+        {
+          "label": "Zbývající část rozpočtu na občerstvení:",
+          "content": "[[1 − 7/12 = 5/12]]"
+        },
+        {
+          "label": "Výpočet částky za občerstvení:",
+          "content": "[[5/12 · 3600 = 5 · 300 = 1500 Kč]]"
+        }
+      ],
+      "answer": "Občerstvení stálo 1 500 Kč."
+    },
+    {
+      "topic": "Kombinace (−, :)",
+      "title": "Stáčení moštu",
+      "text": "Ze sudu, ve kterém bylo [[18 1/2]] litru jablečného moštu, se vypilo [[2 3/4]] litru. Zbytek moštu se rozlil rovnoměrně do 9 stejných lahví. Kolik litrů moštu bylo v každé lahvi?",
+      "steps": [
+        {
+          "label": "Zbývající množství moštu:",
+          "content": "[[18 1/2 − 2 3/4 = 18 2/4 − 2 3/4 = 17 6/4 − 2 3/4 = 15 3/4 l]]"
+        },
+        {
+          "label": "Převod na zlomek:",
+          "content": "[[15 3/4 = 63/4 l]]"
+        },
+        {
+          "label": "Rozdělení do 9 lahví:",
+          "content": "[[63/4 : 9 = 63/4 · 1/9 = 7/4 = 1 3/4 l]]"
+        }
+      ],
+      "answer": "V každé lahvi bylo [[1 3/4]] litru moštu."
+    },
+    {
+      "topic": "Kombinace (+, −, ·, :)",
+      "title": "Výroba svíček",
+      "text": "Dílna měla na skladě [[10 1/2]] kg včelího vosku a dokoupila ještě [[3 3/4]] kg. Z celkového množství vosku se [[2/3]] spotřebovaly na velké svíčky a ze zbytku se vyrobily malé čajové svíčky, z nichž každá váží [[1/16]] kg. Kolik malých čajových svíček se vyrobilo?",
+      "steps": [
+        {
+          "label": "Celkové množství vosku:",
+          "content": "[[10 1/2 + 3 3/4 = 10 2/4 + 3 3/4 = 13 5/4 = 14 1/4 kg]]"
+        },
+        {
+          "label": "Část vosku, která zbyla na malé svíčky:",
+          "content": "[[1 − 2/3 = 1/3]]"
+        },
+        {
+          "label": "Hmotnost vosku na malé svíčky:",
+          "content": "[[1/3 · 14 1/4 = 1/3 · 57/4 = 19/4 kg]]"
+        },
+        {
+          "label": "Počet vyrobených čajových svíček:",
+          "content": "[[19/4 : 1/16 = 19/4 · 16/1 = 19 · 4 = 76]]"
+        }
+      ],
+      "answer": "Vyrobilo se 76 malých čajových svíček."
+    }
+  ]
+}

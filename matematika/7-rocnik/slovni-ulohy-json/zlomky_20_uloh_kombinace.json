@@ -1,0 +1,429 @@
+{
+  "eyebrow": "Matematika • 7. ročník",
+  "title": "Slovní úlohy na zlomky (+, −, ·, : a kombinace)",
+  "subtitle": "Sada 20 slovních úloh zaměřených na jednotlivé početní operace se zlomky i jejich pestré kombinace.",
+  "footer": "Sada 20 úloh na zlomky (včetně kombinací operací)",
+  "badgePrefix": "Úloha",
+  "problems": [
+    {
+      "topic": "Sčítání zlomků",
+      "title": "Sběr borůvek",
+      "text": "Petra nasbírala [[1 3/4]] kg borůvek a její bratr Tomáš [[2 2/5]] kg. Kolik kilogramů borůvek nasbírali dohromady?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[1 3/4 = 7/4 kg]], [[2 2/5 = 12/5 kg]]"
+        },
+        {
+          "label": "Sečtení zlomků přes společného jmenovatele (20):",
+          "content": "[[7/4 + 12/5 = 35/20 + 48/20 = 83/20 kg]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[83/20 = 4 3/20 kg]]"
+        }
+      ],
+      "answer": "Petra a Tomáš nasbírali dohromady [[4 3/20]] kg borůvek."
+    },
+    {
+      "topic": "Sčítání zlomků",
+      "title": "Délka cyklostezky",
+      "text": "První úsek nové cyklostezky měří [[3 5/6]] km. Druhý úsek je o [[1 3/8]] km delší než první. Kolik kilometrů měří druhý úsek?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[3 5/6 = 23/6 km]], [[1 3/8 = 11/8 km]]"
+        },
+        {
+          "label": "Sečtení zlomků přes společného jmenovatele (24):",
+          "content": "[[23/6 + 11/8 = 92/24 + 33/24 = 125/24 km]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[125/24 = 5 5/24 km]]"
+        }
+      ],
+      "answer": "Druhý úsek cyklostezky měří [[5 5/24]] km."
+    },
+    {
+      "topic": "Odčítání zlomků",
+      "title": "Zkracování lana",
+      "text": "Horolezec měl lano dlouhé [[12 1/4]] m. Odřízl z něj poškozený konec dlouhý [[2 5/6]] m. Jak dlouhé lano mu zbylo?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[12 1/4 = 49/4 m]], [[2 5/6 = 17/6 m]]"
+        },
+        {
+          "label": "Odečtení zlomků přes společného jmenovatele (12):",
+          "content": "[[49/4 − 17/6 = 147/12 − 34/12 = 113/12 m]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[113/12 = 9 5/12 m]]"
+        }
+      ],
+      "answer": "Horolezci zbylo lano dlouhé [[9 5/12]] m."
+    },
+    {
+      "topic": "Odčítání zlomků",
+      "title": "Hmotnost jablek",
+      "text": "Plný košík s jablky váží [[6 1/5]] kg. Prázdný košík má hmotnost [[1 3/4]] kg. Kolik kilogramů váží samotná jablka?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[6 1/5 = 31/5 kg]], [[1 3/4 = 7/4 kg]]"
+        },
+        {
+          "label": "Odečtení hmotnosti prázdného košíku (společný jmenovatel 20):",
+          "content": "[[31/5 − 7/4 = 124/20 − 35/20 = 89/20 kg]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[89/20 = 4 9/20 kg]]"
+        }
+      ],
+      "answer": "Samotná jablka váží [[4 9/20]] kg."
+    },
+    {
+      "topic": "Násobení zlomků",
+      "title": "Obsah obdélníkového záhonu",
+      "text": "Obdélníkový záhon má délku [[4 2/3]] m a šířku [[2 1/4]] m. Jaký je jeho obsah v metrech čtverečních?",
+      "steps": [
+        {
+          "label": "Převod rozměrů na nepravé zlomky:",
+          "content": "[[4 2/3 = 14/3 m]], [[2 1/4 = 9/4 m]]"
+        },
+        {
+          "label": "Výpočet obsahu (násobení a krácení):",
+          "content": "[[14/3 · 9/4 = 7/1 · 3/2 = 21/2 m²]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[21/2 = 10 1/2 m²]]"
+        }
+      ],
+      "answer": "Obsah záhonu je [[10 1/2 m²]]."
+    },
+    {
+      "topic": "Násobení zlomků",
+      "title": "Spotřeba látky na závěsy",
+      "text": "Švadlena šije 6 stejných závěsů. Na jeden závěs potřebuje [[2 3/8]] m látky. Kolik metrů látky spotřebuje celkem?",
+      "steps": [
+        {
+          "label": "Převod smíšeného čísla na nepravý zlomek:",
+          "content": "[[2 3/8 = 19/8 m]]"
+        },
+        {
+          "label": "Výpočet celkové spotřeby látky:",
+          "content": "[[6 · 19/8 = 3 · 19/4 = 57/4 m]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[57/4 = 14 1/4 m]]"
+        }
+      ],
+      "answer": "Švadlena spotřebuje celkem [[14 1/4]] m látky."
+    },
+    {
+      "topic": "Dělení zlomků",
+      "title": "Porcování sýra",
+      "text": "V sýrárně mají bochník sýra o hmotnosti [[5 1/4]] kg. Kolik stejných balíčků po [[3/8]] kg z něj mohou nakrájet?",
+      "steps": [
+        {
+          "label": "Převod hmotnosti bochníku na nepravý zlomek:",
+          "content": "[[5 1/4 = 21/4 kg]]"
+        },
+        {
+          "label": "Dělení hmotností jednoho balíčku:",
+          "content": "[[21/4 : 3/8 = 21/4 · 8/3 = 7 · 2 = 14]]"
+        }
+      ],
+      "answer": "Z bochníku mohou nakrájet 14 balíčků."
+    },
+    {
+      "topic": "Dělení zlomků",
+      "title": "Výkon čerpadla",
+      "text": "Čerpadlo napustí [[18 3/4]] litru vody za [[3/5]] minuty. Kolik litrů vody napustí za 1 minutu?",
+      "steps": [
+        {
+          "label": "Převod objemu vody na nepravý zlomek:",
+          "content": "[[18 3/4 = 75/4 l]]"
+        },
+        {
+          "label": "Výpočet objemu za 1 minutu (dělení zlomkem):",
+          "content": "[[75/4 : 3/5 = 75/4 · 5/3 = 25/4 · 5 = 125/4 l]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[125/4 = 31 1/4 l]]"
+        }
+      ],
+      "answer": "Čerpadlo napustí [[31 1/4]] litru vody za minutu."
+    },
+    {
+      "topic": "Kombinace (+, −)",
+      "title": "Sud s dešťovou vodou",
+      "text": "V sudu bylo [[15 1/2]] litru dešťové vody. Ráno v něm přibylo [[8 3/4]] litru a večer zahradník odebral [[11 5/6]] litru na zalévání. Kolik litrů vody v sudu zůstalo?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[15 1/2 = 31/2 l]], [[8 3/4 = 35/4 l]], [[11 5/6 = 71/6 l]]"
+        },
+        {
+          "label": "Výpočet přes společného jmenovatele (12):",
+          "content": "[[31/2 + 35/4 − 71/6 = 186/12 + 105/12 − 142/12 = 149/12 l]]"
+        },
+        {
+          "label": "Převod výsledku na smíšené číslo:",
+          "content": "[[149/12 = 12 5/12 l]]"
+        }
+      ],
+      "answer": "V sudu zůstalo [[12 5/12]] litru vody."
+    },
+    {
+      "topic": "Kombinace (+, ·)",
+      "title": "Nákup ovoce",
+      "text": "Kilogram jablek stojí 36 Kč a kilogram hrušek 44 Kč. Maminka koupila [[2 1/3]] kg jablek a [[1 3/4]] kg hrušek. Kolik korun zaplatila celkem?",
+      "steps": [
+        {
+          "label": "Převod hmotností na nepravé zlomky:",
+          "content": "[[2 1/3 = 7/3 kg]], [[1 3/4 = 7/4 kg]]"
+        },
+        {
+          "label": "Cena za jablka:",
+          "content": "[[7/3 · 36 = 7 · 12 = 84 Kč]]"
+        },
+        {
+          "label": "Cena za hrušky:",
+          "content": "[[7/4 · 44 = 7 · 11 = 77 Kč]]"
+        },
+        {
+          "label": "Celková cena nákupu:",
+          "content": "[[84 + 77 = 161 Kč]]"
+        }
+      ],
+      "answer": "Maminka zaplatila celkem 161 Kč."
+    },
+    {
+      "topic": "Kombinace (−, ·)",
+      "title": "Spotřeba benzínu",
+      "text": "V nádrži auta bylo 45 litrů benzínu. Na první cestu řidič spotřeboval [[2/5]] z celkového množství a na druhou cestu [[1/3]] **ze zbytku**. Kolik litrů benzínu zůstalo v nádrži?",
+      "steps": [
+        {
+          "label": "Spotřeba na první cestu:",
+          "content": "[[2/5 · 45 = 2 · 9 = 18 l]]"
+        },
+        {
+          "label": "Zbytek benzínu po první cestě:",
+          "content": "[[45 − 18 = 27 l]]"
+        },
+        {
+          "label": "Spotřeba na druhou cestu:",
+          "content": "[[1/3 · 27 = 9 l]]"
+        },
+        {
+          "label": "Zbývající benzín v nádrži:",
+          "content": "[[27 − 9 = 18 l]]"
+        }
+      ],
+      "answer": "V nádrži zůstalo 18 litrů benzínu."
+    },
+    {
+      "topic": "Kombinace (+, :)",
+      "title": "Balení bylinkového koření",
+      "text": "Kořenářka smíchala [[1 5/6]] kg sušené majoránky a [[1 2/3]] kg sušeného tymiánu. Celou směs rozdělila do sáčků po [[1/4]] kg. Kolik sáčků naplnila?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[1 5/6 = 11/6 kg]], [[1 2/3 = 5/3 kg]]"
+        },
+        {
+          "label": "Celková hmotnost směsi:",
+          "content": "[[11/6 + 5/3 = 11/6 + 10/6 = 21/6 = 7/2 kg]]"
+        },
+        {
+          "label": "Počet naplněných sáčků:",
+          "content": "[[7/2 : 1/4 = 7/2 · 4/1 = 7 · 2 = 14]]"
+        }
+      ],
+      "answer": "Kořenářka naplnila 14 sáčků."
+    },
+    {
+      "topic": "Kombinace (−, :)",
+      "title": "Rozlévání jablečného džusu",
+      "text": "V barelu bylo [[10 1/2]] litru jablečného džusu. Děti vypily [[1 3/4]] litru a zbytek se rozlil do lahví o objemu [[7/8]] litru. Kolik lahví se naplnilo?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[10 1/2 = 21/2 l]], [[1 3/4 = 7/4 l]]"
+        },
+        {
+          "label": "Zbývající množství džusu:",
+          "content": "[[21/2 − 7/4 = 42/4 − 7/4 = 35/4 l]]"
+        },
+        {
+          "label": "Počet naplněných lahví:",
+          "content": "[[35/4 : 7/8 = 35/4 · 8/7 = 5 · 2 = 10]]"
+        }
+      ],
+      "answer": "Naplnilo se 10 lahví džusu."
+    },
+    {
+      "topic": "Kombinace (·, :)",
+      "title": "Stáčení medu do sklenic",
+      "text": "Včelař má 4 plné konve medu, v každé je [[6 3/4]] kg medu. Celé toto množství chce rozlít do sklenic po [[3/4]] kg. Kolik sklenic naplní?",
+      "steps": [
+        {
+          "label": "Převod hmotnosti jedné konve na nepravý zlomek:",
+          "content": "[[6 3/4 = 27/4 kg]]"
+        },
+        {
+          "label": "Celková hmotnost medu:",
+          "content": "[[4 · 27/4 = 27 kg]]"
+        },
+        {
+          "label": "Počet naplněných sklenic:",
+          "content": "[[27 : 3/4 = 27 · 4/3 = 9 · 4 = 36]]"
+        }
+      ],
+      "answer": "Včelař naplní 36 sklenic medu."
+    },
+    {
+      "topic": "Kombinace (+, −, ·)",
+      "title": "Školní sběr kaštanů",
+      "text": "Žáci nasbírali 180 kg kaštanů. [[2/9]] z celkového množství odevzdali myslivcům, [[1/4]] z **původního** množství si nechali na tvoření a zbytek odvezli do výkupu. Kolik kilogramů kaštanů odvezli do výkupu?",
+      "steps": [
+        {
+          "label": "Část kaštanů pro myslivce a na tvoření dohromady:",
+          "content": "[[2/9 + 1/4 = 8/36 + 9/36 = 17/36]]"
+        },
+        {
+          "label": "Zbývající část do výkupu:",
+          "content": "[[1 − 17/36 = 19/36]]"
+        },
+        {
+          "label": "Hmotnost kaštanů do výkupu:",
+          "content": "[[19/36 · 180 = 19 · 5 = 95 kg]]"
+        }
+      ],
+      "answer": "Do výkupu odvezli 95 kg kaštanů."
+    },
+    {
+      "topic": "Kombinace (−, ·)",
+      "title": "Cesta vlakem a autobusem",
+      "text": "Turisté naplánovali trasu dlouhou 120 km. Vlakem ujeli [[3/5]] celé trasy, autobusem [[1/6]] **ze zbytku** a zbývající vzdálenost ušli pěšky. Kolik kilometrů ušli pěšky?",
+      "steps": [
+        {
+          "label": "Vzdálenost ujetá vlakem:",
+          "content": "[[3/5 · 120 = 3 · 24 = 72 km]]"
+        },
+        {
+          "label": "Zbytek trasy po jízdě vlakem:",
+          "content": "[[120 − 72 = 48 km]]"
+        },
+        {
+          "label": "Vzdálenost ujetá autobusem:",
+          "content": "[[1/6 · 48 = 8 km]]"
+        },
+        {
+          "label": "Vzdálenost ušlá pěšky:",
+          "content": "[[48 − 8 = 40 km]]"
+        }
+      ],
+      "answer": "Turisté ušli pěšky 40 km."
+    },
+    {
+      "topic": "Kombinace (−, ·, :)",
+      "title": "Výroba jahodové marmelády",
+      "text": "Babička uvařila [[12 1/2]] kg jahodové marmelády. [[1/5]] z celkového množství si nechala v míse na palačinky a zbytek naplnila do skleniček po [[2/5]] kg. Kolik skleniček naplnila?",
+      "steps": [
+        {
+          "label": "Převod celkové hmotnosti na nepravý zlomek:",
+          "content": "[[12 1/2 = 25/2 kg]]"
+        },
+        {
+          "label": "Část marmelády určená do skleniček:",
+          "content": "[[1 − 1/5 = 4/5]]"
+        },
+        {
+          "label": "Hmotnost marmelády do skleniček:",
+          "content": "[[4/5 · 25/2 = 2 · 5 = 10 kg]]"
+        },
+        {
+          "label": "Počet naplněných skleniček:",
+          "content": "[[10 : 2/5 = 10 · 5/2 = 25]]"
+        }
+      ],
+      "answer": "Babička naplnila 25 skleniček marmelády."
+    },
+    {
+      "topic": "Kombinace (+, −, :)",
+      "title": "Prodej rohlíků v pekárně",
+      "text": "Pekař prodal dopoledne [[3/8]] všech rohlíků a odpoledne [[1/3]] všech rohlíků. Na konci dne mu zbylo ještě 35 rohlíků. Kolik rohlíků měl pekař původně?",
+      "steps": [
+        {
+          "label": "Část prodaných rohlíků za celý den:",
+          "content": "[[3/8 + 1/3 = 9/24 + 8/24 = 17/24]]"
+        },
+        {
+          "label": "Část neprodaných rohlíků:",
+          "content": "[[1 − 17/24 = 7/24]]"
+        },
+        {
+          "label": "Výpočet původního počtu rohlíků:",
+          "content": "[[35 : 7/24 = 35 · 24/7 = 5 · 24 = 120]]"
+        }
+      ],
+      "answer": "Pekař měl původně 120 rohlíků."
+    },
+    {
+      "topic": "Kombinace (+, :)",
+      "title": "Průměrná rychlost cyklisty",
+      "text": "Cyklista jel první úsek dlouhý [[14 1/4]] km po rovině a druhý úsek dlouhý [[9 3/4]] km do kopce. Celá jízda mu trvala [[1 3/5]] hodiny. Jakou průměrnou rychlostí jel?",
+      "steps": [
+        {
+          "label": "Převod smíšených čísel na nepravé zlomky:",
+          "content": "[[14 1/4 = 57/4 km]], [[9 3/4 = 39/4 km]], [[1 3/5 = 8/5 h]]"
+        },
+        {
+          "label": "Celková ujetá vzdálenost:",
+          "content": "[[57/4 + 39/4 = 96/4 = 24 km]]"
+        },
+        {
+          "label": "Výpočet průměrné rychlosti (dráha dělená časem):",
+          "content": "[[24 : 8/5 = 24 · 5/8 = 3 · 5 = 15 km/h]]"
+        }
+      ],
+      "answer": "Cyklista jel průměrnou rychlostí [[15 km/h]]."
+    },
+    {
+      "topic": "Kombinace (+, −, ·, :)",
+      "title": "Tesař a dřevěné špalíky",
+      "text": "Tesař má dva trámy dlouhé [[4 1/2]] m a [[5 1/4]] m. Z celkové délky obou trámů spotřebuje [[2/3]] na stavbu pergoly a zbývající dřevo nařeže na krátké špalíky po [[1/4]] m. Kolik špalíků získá?",
+      "steps": [
+        {
+          "label": "Převod délek trámů na nepravé zlomky:",
+          "content": "[[4 1/2 = 9/2 m]], [[5 1/4 = 21/4 m]]"
+        },
+        {
+          "label": "Celková délka obou trámů:",
+          "content": "[[9/2 + 21/4 = 18/4 + 21/4 = 39/4 m]]"
+        },
+        {
+          "label": "Zbývající část dřeva po stavbě pergoly:",
+          "content": "[[1 − 2/3 = 1/3]]"
+        },
+        {
+          "label": "Délka zbývajícího dřeva:",
+          "content": "[[1/3 · 39/4 = 13/4 m]]"
+        },
+        {
+          "label": "Počet získaných špalíků:",
+          "content": "[[13/4 : 1/4 = 13/4 · 4/1 = 13]]"
+        }
+      ],
+      "answer": "Tesař získá 13 dřevěných špalíků."
+    }
+  ]
+}
